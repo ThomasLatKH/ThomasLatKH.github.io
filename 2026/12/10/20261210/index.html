@@ -1,0 +1,1238 @@
+<!DOCTYPE html>
+<html lang="en,zh-TW,default">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="keywords" content="Gaming 遊戲,Language 語言,Reading 閱讀,Life 生活">
+    
+    
+    <meta name="author" content="ThomasL@KH AKA 美齡">
+    
+    <!-- Completely eliminate flash of wrong theme -->
+    <script>
+        (function() {
+            const THEME_KEY = "REDEFINE-THEME-STATUS";
+            const DARK = "dark", LIGHT = "light";
+            
+            // Get preferred theme
+            function getTheme() {
+                try {
+                    const saved = localStorage.getItem(THEME_KEY);
+                    if (saved) {
+                        const { isDark } = JSON.parse(saved);
+                        return isDark ? DARK : LIGHT;
+                    }
+                } catch (e) {}
+                
+                return matchMedia("(prefers-color-scheme: dark)").matches ? DARK : LIGHT;
+            }
+            
+            // Apply theme to document
+            function applyTheme(theme) {
+                const isDark = theme === DARK;
+                const root = document.documentElement;
+                
+                // Set classes for compatibility
+                root.classList.add(theme);
+                root.classList.remove(isDark ? LIGHT : DARK);
+                root.style.colorScheme = theme;
+            }
+            
+            // Initial application
+            const theme = getTheme();
+            applyTheme(theme);
+            
+            // Listen for system preference changes
+            matchMedia("(prefers-color-scheme: dark)").addEventListener("change", ({ matches }) => {
+                // Only update if using system preference (no localStorage entry)
+                if (!localStorage.getItem(THEME_KEY)) {
+                    applyTheme(matches ? DARK : LIGHT);
+                }
+            });
+            
+            // Set body classes ASAP (before DOMContentLoaded)
+            (function() {
+                const addBodyClass = () => {
+                    const b = document.body;
+                    if (!b) return false;
+                    b.classList.add(theme + "-mode");
+                    return true;
+                };
+
+                // Try immediately
+                if (addBodyClass()) return;
+
+                // Observe until body exists
+                const mo = new MutationObserver(() => {
+                    if (addBodyClass()) mo.disconnect();
+                });
+                mo.observe(document.documentElement, { childList: true, subtree: true });
+            })();
+        })();
+    </script>
+    
+    <!-- preconnect -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    
+    <!--- Seo Part-->
+    
+    <link rel="canonical" href="https://thomaslatkh.github.io/2026/12/10/20261210/"/>
+    <meta name="robots" content="index,follow">
+    <meta name="googlebot" content="index,follow">
+    <meta name="revisit-after" content="1 days">
+    
+    
+        
+        <meta name="description" content="Hexo Theme Redefine, Redefine Your Hexo Journey.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="網站重新開張——咚咚隆咚鏘！哇咚鏘不西鏘！">
+<meta property="og:url" content="https://thomaslatkh.github.io/2026/12/10/20261210/index.html">
+<meta property="og:site_name" content="美齡鬼話連篇 [九幽萬鬼]">
+<meta property="og:description" content="Hexo Theme Redefine, Redefine Your Hexo Journey.">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://thomaslatkh.github.io/images/redefine-og.webp">
+<meta property="article:published_time" content="2026-12-10T12:46:07.000Z">
+<meta property="article:modified_time" content="2026-12-12T08:05:55.351Z">
+<meta property="article:author" content="ThomasL@KH AKA 美齡">
+<meta property="article:tag" content="網站">
+<meta property="article:tag" content="部落格">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://thomaslatkh.github.io/images/redefine-og.webp">
+    
+    
+    <!--- Icon Part-->
+    <link rel="icon" type="image/png" href="/images/YT_logo.png" sizes="192x192">
+    <link rel="apple-touch-icon" sizes="180x180" href="/images/YT_logo.png">
+    <meta name="theme-color" content="#2E59A7">
+    <link rel="shortcut icon" href="/images/YT_logo.png">
+    <!--- Page Info-->
+    
+    <title>
+        
+            網站重新開張——咚咚隆咚鏘！哇咚鏘不西鏘！ | 美齡鬼話連篇 [九幽萬鬼]
+        
+    </title>
+
+    
+<link rel="stylesheet" href="/fonts/Chillax/chillax.css">
+
+
+    <!--- Inject Part-->
+    
+
+    
+<link rel="stylesheet" href="/css/style.css">
+
+
+    
+        
+<link rel="stylesheet" href="/css/build/tailwind.css">
+
+    
+
+    
+<link rel="stylesheet" href="/fonts/GeistMono/geist-mono.css">
+
+    
+<link rel="stylesheet" href="/fonts/Geist/geist.css">
+
+    <!--- Font Part-->
+    
+    
+    
+    
+    
+    
+        
+<script src="/js/build/libs/anime.min.js"></script>
+
+    
+
+    <script id="hexo-configurations">
+    window.config = {"hostname":"thomaslatkh.github.io","root":"/","language":["en","zh-TW","default"],"path":"search.json"};
+    window.theme = {"articles":{"style":{"font_size":"16px","line_height":1.5,"image_border_radius":"14px","image_alignment":"center","image_caption":false,"link_icon":true,"delete_mask":false,"title_alignment":"left","headings_top_spacing":{"h1":"3.2rem","h2":"2.4rem","h3":"1.9rem","h4":"1.6rem","h5":"1.4rem","h6":"1.3rem"}},"word_count":{"enable":true,"count":true,"min2read":true},"author_label":{"enable":true,"auto":false,"list":[]},"code_block":{"copy":true,"style":"mac","highlight_theme":{"light":"github","dark":"vs2015"},"font":{"enable":false,"family":null,"url":null}},"toc":{"enable":true,"max_depth":3,"number":false,"expand":true,"init_open":true},"copyright":{"enable":true,"default":"cc_by_nc_sa"},"lazyload":true,"pangu_js":false,"recommendation":{"enable":false,"title":null,"limit":3,"mobile_limit":2,"placeholder":"/images/wallhaven-wqery6-light.webp","skip_dirs":[]}},"colors":{"primary":"#2E59A7","secondary":null,"default_mode":"light"},"global":{"fonts":{"chinese":{"enable":false,"family":null,"url":null},"english":{"enable":false,"family":null,"url":null},"title":{"enable":false,"family":null,"url":null}},"content_max_width":"1000px","sidebar_width":"210px","hover":{"shadow":true,"scale":false},"scroll_progress":{"bar":false,"percentage":true},"website_counter":{"url":"https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js","enable":true,"site_pv":true,"site_uv":true,"post_pv":true},"single_page":true,"preloader":true,"side_tools":{"gear_rotation":true,"auto_expand":false},"open_graph":{"enable":true,"image":"/images/redefine-og.webp","description":"Hexo Theme Redefine, Redefine Your Hexo Journey."},"google_analytics":{"enable":false,"id":null}},"home_banner":{"enable":true,"style":"fixed","image":{"light":"/images/castle.png","dark":"/images/candle.png"},"title":"美齡鬼話連篇 [九幽萬鬼]","subtitle":{"text":["打不死我的，一直在打我"],"hitokoto":{"enable":false,"show_author":false,"api":"https://v1.hitokoto.cn"},"typing_speed":100,"backing_speed":80,"starting_delay":500,"backing_delay":1500,"loop":true,"smart_backspace":true},"text_color":{"light":"#fff","dark":"#d1d1b6"},"text_style":{"title_size":"2.8rem","subtitle_size":"1.5rem","line_height":1.2},"custom_font":{"enable":false,"family":null,"url":null},"social_links":{"enable":true,"style":"default","links":[{"icon":"fa-brands fa-medium","url":"https://medium.com/@3106261118"},{"icon":"fa-brands fa-twitter","url":null},{"icon":"fa-solid fa-at","url":"you@example.com"},{"icon":"fa-brands fa-telegram","url":null},{"icon":"/images/custom-icon.svg","url":null}],"qrs":[{"icon":"fa-brands fa-weixin","qr":null},{"icon":"/images/custom-icon.svg","qr":null}]}},"plugins":{"feed":{"enable":false},"aplayer":{"enable":false,"type":"fixed","audios":[{"name":null,"artist":null,"url":null,"cover":null,"lrc":null}]},"mermaid":{"enable":false,"version":"9.3.0","theme":{"light":"default","dark":"dark"}}},"version":"2.9.0","navbar":{"auto_hide":false,"color":{"left":"#f78736","right":"#367df7","transparency":35},"width":{"home":"1200px","pages":"1000px"},"links":{"Home":{"path":"/","icon":"fa-regular fa-house"},"Tags":{"path":"/tags","icon":"fa-solid fa-tags"},"Categories":{"icon":"fa-solid fa-folder","path":"/categories"},"Links":{"icon":"fa-regular fa-link","submenus":{"Medium":"https://medium.com/@3106261118"}}},"search":{"enable":true,"preload":true}},"page_templates":{"friends_column":2,"tags_style":"blur","masonry":{"batch_size":12,"initial_batch_size":24}},"home":{"sidebar":{"enable":true,"position":"left","first_item":"menu","announcement":null,"show_on_mobile":true,"links":{"Tags":{"path":"/tags","icon":"fa-regular fa-tags"},"Categories":{"path":"/categories","icon":"fa-regular fa-folder"}}},"article_date_format":"auto","excerpt_length":200,"categories":{"enable":true,"limit":3},"tags":{"enable":true,"limit":3}},"footer":{"runtime":true,"icon":"<i class=\"fa-solid fa-heart fa-beat\" style=\"--fa-animation-duration: 0.5s; color: #f54545\"></i>","start":"2023/12/12 20:00:00","statistics":true,"customize":null,"icp":{"enable":false,"number":null,"url":null}},"footerStart":"2023/12/12 20:00:00","mermaid":{"style":{"light":"default","dark":"dark"}}};
+    window.lang_ago = {"second":"%s seconds ago","minute":"%s minutes ago","hour":"%s hours ago","day":"%s days ago","week":"%s weeks ago","month":"%s months ago","year":"%s years ago"};
+    window.i18n = {"search":"Search...","toc":"On this page","prev":"Prev","next":"Next","prev_posts":"Prev posts","next_posts":"Next posts","page":"Page %d","recent_posts":"Recent Posts","share":"Share","powered_by":"POWERED BY %s","theme":"THEME","rss_feed":"RSS Feed","category":"Category","categories":"Categories","tag":"Tag","tags":"Tags","post":"Post","posts":"Posts","tagcloud":"Tag Cloud","comment":"Comment","comments":"Comments","home":"Home","archive":"Archive","archives":"Archives","top":"TOP","sticky":"Sticky","go-back-home":"Go Back Home","masonry_loading":"Loading photos...","image_viewer":"Image viewer","close":"Close","exif":{"title":"EXIF","cards":{"camera":"Camera","lens":"Lens","exposure":"Exposure","other":"Other"},"fields":{"make":"Brand","model":"Model","date_taken":"Date taken","lens_model":"Lens","focal_length":"Focal length","focus_mode":"Focus mode","shutter":"Shutter","aperture":"Aperture","iso":"ISO","exposure_program":"Exposure program","exposure_compensation":"Exposure compensation","metering_mode":"Metering mode","flash":"Flash","white_balance":"White balance","latitude":"Latitude","longitude":"Longitude","altitude":"Altitude"},"status":{"loading":"Loading...","no_exif":"No EXIF available","library_missing":"EXIF library not loaded","image_source_missing":"Image source unavailable","unavailable":"EXIF unavailable (blocked by CORS or missing metadata)","flag_unavailable":"EXIF unavailable"}},"about":"About","changelog":"Changelog","links":"Links","link":"Link","friends":"Friends","friend":"Friend","timeline":"Timeline","shuoshuo":"Shuoshuo","bookmarks":"Bookmarks","site_uv":"VISITOR COUNT","site_pv":"TOTAL PAGE VIEWS","read_more":"Read more","wordcount":"Words","min2read":"Mins","status":"Status","runtime":"Blog up for","days":"days","hours":"hrs","minutes":"Min","seconds":"Sec","optimized_by":"and Optimized by Evan","rights":"All Rights Reserved","site_posts":"%s posts in total","site_wordcount":"%s words in total","copyright":{"author":"Author","title":"Title","link":"Link","create_time":"Created at","update_time":"Updated at","license_title":"License","license_content":"This work is licensed under %s.","all_rights_reserved":"All Rights Reserved &#169; %s","public_domain":"This work is in the public domain."},"ago":{"second":"%s seconds ago","minute":"%s minutes ago","hour":"%s hours ago","day":"%s days ago","week":"%s weeks ago","month":"%s months ago","year":"%s years ago"},"create_time":"Created","update_time":"Updated","expired":"This post is written %s days ago, and the content may not be up to date."};
+    window.data = {"masonry":false};
+  </script>
+    
+    <!--- Fontawesome Part-->
+    
+<link rel="stylesheet" href="/fontawesome/fontawesome.min.css">
+
+    
+<link rel="stylesheet" href="/fontawesome/brands.min.css">
+
+    
+<link rel="stylesheet" href="/fontawesome/solid.min.css">
+
+    
+<link rel="stylesheet" href="/fontawesome/regular.min.css">
+
+    
+    
+    
+    
+<meta name="generator" content="Hexo 8.1.2"></head>
+
+
+<body>
+	<div class="progress-bar-container">
+	
+
+	
+	<span class="pjax-progress-bar"></span>
+	<!--        <span class="swup-progress-icon">-->
+	<!--            <i class="fa-solid fa-circle-notch fa-spin"></i>-->
+	<!--        </span>-->
+	
+</div>
+
+<style>
+    :root {
+        --preloader-background-color: #fff;
+        --preloader-text-color: #000;
+    }
+
+    @media (prefers-color-scheme: dark) {
+        :root {
+            --preloader-background-color: #202124;
+            --preloader-text-color: #fff;
+        }
+    }
+
+    @media (prefers-color-scheme: light) {
+        :root {
+            --preloader-background-color: #fff;
+            --preloader-text-color: #000;
+        }
+    }
+
+    @media (max-width: 600px) {
+        .ml13 {
+            font-size: 2.6rem !important; /* Adjust this value as needed */
+        }
+    }
+
+    .preloader {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem; /* Tailwind 'gap-4' is 1rem */
+        align-items: center;
+        justify-content: center;
+        position: fixed;
+        padding: 12px;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh; /* 'h-screen' is 100% of the viewport height */
+        background-color: var(--preloader-background-color);
+        z-index: 1100; /* 'z-[1100]' sets the z-index */
+        transition: opacity 0.2s ease-in-out;
+    }
+
+    .ml13 {
+        font-size: 3.2rem;
+        /* text-transform: uppercase; */
+        color: var(--preloader-text-color);
+        letter-spacing: -1px;
+        font-weight: 500;
+        font-family: 'Chillax-Variable', sans-serif;
+        text-align: center;
+    }
+
+    .ml13 .word {
+        display: inline-flex;
+        flex-wrap: wrap;
+        white-space: nowrap;
+    }
+
+    .ml13 .letter {
+        display: inline-block;
+        line-height: 1em;
+    }
+</style>
+
+<div class="preloader">
+    <h2 class="ml13">
+        美齡鬼話連篇 [九幽萬鬼]
+    </h2>
+    <script>
+        var textWrapper = document.querySelector('.ml13');
+        // Split text into words
+        var words = textWrapper.textContent.trim().split(' ');
+
+        // Clear the existing content
+        textWrapper.innerHTML = '';
+
+        // Wrap each word and its letters in spans
+        words.forEach(function(word) {
+            var wordSpan = document.createElement('span');
+            wordSpan.classList.add('word');
+            wordSpan.innerHTML = word.replace(/\S/g, "<span class='letter'>$&</span>");
+            textWrapper.appendChild(wordSpan);
+            textWrapper.appendChild(document.createTextNode(' ')); // Add space between words
+        });
+
+        var animation = anime.timeline({ loop: true })
+            .add({
+                targets: '.ml13 .letter',
+                translateY: [20, 0],
+                translateZ: 0,
+                opacity: [0, 1],
+                filter: ['blur(5px)', 'blur(0px)'],
+                easing: "easeOutExpo",
+                duration: 1200,
+                delay: (el, i) => 300 + 20 * i,
+            })
+            .add({
+                targets: '.ml13 .letter',
+                translateY: [0, -20],
+                opacity: [1, 0],
+                filter: ['blur(0px)', 'blur(5px)'],
+                easing: "easeInExpo",
+                duration: 1000,
+                delay: (el, i) => 15 * i,
+                complete: function() {
+                    hidePreloader();
+                }
+            }, '-=700');
+
+
+        let themeStatus = JSON.parse(localStorage.getItem('REDEFINE-THEME-STATUS'))?.isDark;
+
+        // If the theme status is not found in local storage, check the preferred color scheme
+        if (themeStatus === undefined || themeStatus === null) {
+            if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                themeStatus = 'dark';
+            } else {
+                themeStatus = 'light';
+            }
+        }
+
+        // Now you can use the themeStatus variable in your code
+        if (themeStatus) {
+            document.documentElement.style.setProperty('--preloader-background-color', '#202124');
+            document.documentElement.style.setProperty('--preloader-text-color', '#fff');
+        } else {
+            document.documentElement.style.setProperty('--preloader-background-color', '#fff');
+            document.documentElement.style.setProperty('--preloader-text-color', '#000');
+        }
+
+        window.addEventListener('load', function () {
+            setTimeout(hidePreloader, 5000); // Call hidePreloader after 5000 milliseconds if not already called by animation
+        });
+
+        function hidePreloader() {
+            var preloader = document.querySelector('.preloader');
+            preloader.style.opacity = '0';
+            setTimeout(function () {
+                preloader.style.display = 'none';
+            }, 200);
+        }
+    </script>
+</div>
+
+<main class="page-container" id="swup">
+
+	
+
+	<div class="main-content-container flex flex-col justify-between min-h-dvh">
+		<div class="main-content-header">
+			<header class="navbar-container px-6 md:px-12">
+    <div class="navbar-content transition-navbar ">
+        <div class="left">
+            
+            <a class="logo-title" href="/">
+                
+                美齡鬼話連篇 [九幽萬鬼]
+                
+            </a>
+        </div>
+
+        <div class="right">
+            <!-- PC -->
+            <div class="desktop">
+                <ul class="navbar-list">
+                    
+                        
+                            
+
+                            <li class="navbar-item">
+                                <!-- Menu -->
+                                <a class=""
+                                   href="/"
+                                        >
+                                    <i class="fa-regular fa-house fa-fw"></i>
+                                    HOME
+                                    
+                                </a>
+
+                                <!-- Submenu -->
+                                
+                            </li>
+                    
+                        
+                            
+
+                            <li class="navbar-item">
+                                <!-- Menu -->
+                                <a class=""
+                                   href="/tags"
+                                        >
+                                    <i class="fa-solid fa-tags fa-fw"></i>
+                                    TAGS
+                                    
+                                </a>
+
+                                <!-- Submenu -->
+                                
+                            </li>
+                    
+                        
+                            
+
+                            <li class="navbar-item">
+                                <!-- Menu -->
+                                <a class=""
+                                   href="/categories"
+                                        >
+                                    <i class="fa-solid fa-folder fa-fw"></i>
+                                    CATEGORIES
+                                    
+                                </a>
+
+                                <!-- Submenu -->
+                                
+                            </li>
+                    
+                        
+                            
+
+                            <li class="navbar-item">
+                                <!-- Menu -->
+                                <a class="has-dropdown"
+                                   href="#"
+                                        onClick=&#34;return false;&#34;>
+                                    <i class="fa-regular fa-link fa-fw"></i>
+                                    LINKS
+                                    <i class="fa-solid fa-chevron-down fa-fw"></i>
+                                </a>
+
+                                <!-- Submenu -->
+                                
+                                    <ul class="sub-menu">
+                                        
+                                            <li>
+                                                <a target="_blank" rel="noopener" href="https://medium.com/@3106261118">
+                                                    MEDIUM
+                                                </a>
+                                            </li>
+                                        
+                                    </ul>
+                                
+                            </li>
+                    
+                    
+                        <li class="navbar-item search search-popup-trigger">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                        </li>
+                    
+                </ul>
+            </div>
+            <!-- Mobile -->
+            <div class="mobile">
+                
+                    <div class="icon-item search search-popup-trigger"><i class="fa-solid fa-magnifying-glass"></i>
+                    </div>
+                
+                <div class="icon-item navbar-bar">
+                    <div class="navbar-bar-middle"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile sheet -->
+    <div class="navbar-drawer h-dvh w-full absolute top-0 left-0 bg-background-color flex flex-col justify-between">
+        <ul class="drawer-navbar-list flex flex-col px-4 justify-center items-start">
+            
+                
+                    
+
+                    <li class="drawer-navbar-item text-base my-1.5 flex flex-col w-full">
+                        
+                        <a class="py-1.5 px-2 flex flex-row items-center justify-between gap-1 hover:!text-primary active:!text-primary text-2xl font-semibold group border-b border-border-color hover:border-primary w-full "
+                           href="/"
+                        >
+                            <span>
+                                HOME
+                            </span>
+                            
+                                <i class="fa-regular fa-house fa-sm fa-fw"></i>
+                            
+                        </a>
+                        
+
+                        
+                    </li>
+            
+                
+                    
+
+                    <li class="drawer-navbar-item text-base my-1.5 flex flex-col w-full">
+                        
+                        <a class="py-1.5 px-2 flex flex-row items-center justify-between gap-1 hover:!text-primary active:!text-primary text-2xl font-semibold group border-b border-border-color hover:border-primary w-full "
+                           href="/tags"
+                        >
+                            <span>
+                                TAGS
+                            </span>
+                            
+                                <i class="fa-solid fa-tags fa-sm fa-fw"></i>
+                            
+                        </a>
+                        
+
+                        
+                    </li>
+            
+                
+                    
+
+                    <li class="drawer-navbar-item text-base my-1.5 flex flex-col w-full">
+                        
+                        <a class="py-1.5 px-2 flex flex-row items-center justify-between gap-1 hover:!text-primary active:!text-primary text-2xl font-semibold group border-b border-border-color hover:border-primary w-full "
+                           href="/categories"
+                        >
+                            <span>
+                                CATEGORIES
+                            </span>
+                            
+                                <i class="fa-solid fa-folder fa-sm fa-fw"></i>
+                            
+                        </a>
+                        
+
+                        
+                    </li>
+            
+                
+                    
+
+                    <li class="drawer-navbar-item-sub text-base my-1.5 flex flex-col w-full">
+                        
+                        <div class="py-1.5 px-2 flex flex-row items-center justify-between gap-1 hover:!text-primary active:!text-primary cursor-pointer text-2xl font-semibold group border-b border-border-color hover:border-primary w-full "
+                             navbar-data-toggle="submenu-Links"
+                        >
+                            <span>
+                                LINKS
+                            </span>
+                            
+                                <i class="fa-solid fa-chevron-right fa-sm fa-fw transition-all"></i>
+                            
+                        </div>
+                        
+
+                        
+                            <div class="flex-col items-start px-2 py-2 hidden" data-target="submenu-Links">
+                                
+                                    <div class="drawer-navbar-item text-base flex flex-col justify-center items-start hover:underline active:underline hover:underline-offset-1 rounded-3xl">
+                                        <a class=" text-third-text-color text-xl"
+                                           target="_blank" rel="noopener" href="https://medium.com/@3106261118">MEDIUM</a>
+                                    </div>
+                                
+                            </div>
+                        
+                    </li>
+            
+
+            
+            
+                
+                    
+                    
+            
+        </ul>
+
+        <div class="statistics flex justify-around my-2.5">
+    <a class="item tag-count-item flex flex-col justify-center items-center w-20" href="/tags">
+        <div class="number text-2xl sm:text-xl text-second-text-color font-semibold">39</div>
+        <div class="label text-third-text-color text-sm">Tags</div>
+    </a>
+    <a class="item tag-count-item flex flex-col justify-center items-center w-20" href="/categories">
+        <div class="number text-2xl sm:text-xl text-second-text-color font-semibold">11</div>
+        <div class="label text-third-text-color text-sm">Categories</div>
+    </a>
+    <a class="item tag-count-item flex flex-col justify-center items-center w-20" href="/archives">
+        <div class="number text-2xl sm:text-xl text-second-text-color font-semibold">46</div>
+        <div class="label text-third-text-color text-sm">Posts</div>
+    </a>
+</div>
+    </div>
+
+    <div class="window-mask"></div>
+
+</header>
+
+
+		</div>
+
+		<div class="main-content-body transition-fade-up">
+			
+
+			<div class="main-content">
+				<div class="post-page-container flex relative justify-between box-border w-full h-full">
+	<div class="article-content-container">
+
+		<div class="article-title relative w-full">
+			
+			<div class="w-full flex items-center pt-6 justify-start">
+				<h1 class="article-title-regular text-second-text-color tracking-tight text-4xl md:text-6xl font-semibold px-2 sm:px-6 md:px-8 py-3">網站重新開張——咚咚隆咚鏘！哇咚鏘不西鏘！</h1>
+			</div>
+			
+		</div>
+
+		
+		<div class="article-header flex flex-row gap-2 items-center px-2 sm:px-6 md:px-8">
+			<div class="avatar w-[46px] h-[46px] shrink-0 rounded-medium border border-border-color p-px">
+				<img src="/images/YT_logo.png">
+			</div>
+			<div class="info flex flex-col justify-between">
+				<div class="author flex items-center">
+					<span class="name text-default-text-color text-lg font-semibold">ThomasL@KH AKA 美齡</span>
+					
+					<span class="author-label ml-1.5 text-xs px-2 py-0.5 rounded-small text-third-text-color border border-shadow-color-1">Lv4</span>
+					
+				</div>
+				<div class="meta-info">
+					<div class="article-meta-info">
+    <span class="article-date article-meta-item">
+        <i class="fa-regular fa-pen-fancy"></i>&nbsp;
+        <span class="desktop">2026-12-10 20:46:07</span>
+        <span class="mobile">2026-12-10 20:46:07</span>
+        <span class="hover-info">Created</span>
+    </span>
+    
+        <span class="article-date article-meta-item">
+            <i class="fa-regular fa-wrench"></i>&nbsp;
+            <span class="desktop">2026-12-12 16:05:55</span>
+            <span class="mobile">2026-12-12 16:05:55</span>
+            <span class="hover-info">Updated</span>
+        </span>
+    
+
+    
+        <span class="article-categories article-meta-item">
+            <i class="fa-regular fa-folders"></i>&nbsp;
+            <ul>
+                
+                
+                    
+                        
+                        <li>
+                            <a href="/categories/Life-%E7%94%9F%E6%B4%BB/">Life 生活</a>&nbsp;
+                        </li>
+                    
+                    
+                
+            </ul>
+        </span>
+    
+    
+        <span class="article-tags article-meta-item">
+            <i class="fa-regular fa-tags"></i>&nbsp;
+            <ul>
+                
+                    <li>
+                        <a href="/tags/%E9%83%A8%E8%90%BD%E6%A0%BC/">部落格</a>&nbsp;
+                    </li>
+                
+                    <li>
+                        | <a href="/tags/%E7%B6%B2%E7%AB%99/">網站</a>&nbsp;
+                    </li>
+                
+            </ul>
+        </span>
+    
+
+    
+    
+        <span class="article-wordcount article-meta-item">
+            <i class="fa-regular fa-typewriter"></i>&nbsp;<span>4k Words</span>
+        </span>
+    
+    
+        <span class="article-min2read article-meta-item">
+            <i class="fa-regular fa-clock"></i>&nbsp;<span>13 Mins</span>
+        </span>
+    
+    
+        <span class="article-pv article-meta-item">
+            <i class="fa-regular fa-eye"></i>&nbsp;<span id="busuanzi_value_page_pv"></span>
+        </span>
+    
+</div>
+
+				</div>
+			</div>
+		</div>
+		
+
+		
+
+
+		<div class="article-content markdown-body px-2 sm:px-6 md:px-8 pb-8">
+			<h2 id="為什麼想要重新開張？"><a href="#為什麼想要重新開張？" class="headerlink" title="為什麼想要重新開張？"></a>為什麼想要重新開張？</h2><p>這個網站其實早就荒廢長草好幾年啦。要是把網站埋在台糖重劃區的地，墳上的雜草都要比我的身高還高了。啊，也有可能埋進去後台糖偷偷把地賣了。還好我把網站從墳場挖出來了，這麼說來台糖跟買地的人都應該要感謝我。</p>
+<p>其實追根究底就是想給自己找點有趣的事情做，把荒廢的網站重整一下感覺是個不錯的開始。當然還有一個原因，就是在網路上閒逛找文章看的時候逛到了別人做得不錯的網站，覺得很厲害，想到自己好像也曾經架了一個網站，那份遺失的熱情就悄悄地死灰復燃了一下。</p>
+<h3 id="別人的網站"><a href="#別人的網站" class="headerlink" title="別人的網站"></a>別人的網站</h3><p>這陣子看到覺得很厲害的個人網站大概就是這個了。</p>
+<blockquote>
+<p><a target="_blank" rel="noopener" href="https://www.qbnews.tw/"><em><strong>吹著魔笛的浮士德</strong></em></a></p>
+<ul>
+<li><p>偶然看到的，會聊到關於遊戲產業的網站</p>
+</li>
+<li><p>我主要是看遊戲相關的雜談，有興趣的話可以看看這位作者的其他文章</p>
+</li>
+<li><p>文章分類做得真有條理</p>
+</li>
+</ul>
+</blockquote>
+<p>看到別人可以把電玩遊戲相關雜談也寫成一篇篇的文章發表在自己的個人網站，我覺得自己也應該把這個<del>原本荒廢的</del>舊網站重新拾起整理一下，拿來寫寫遊戲心得或是吐槽當作紀錄人生也好。</p>
+<p>還有一位我原本不熟悉，但是其人其事給了我不少心態上激勵的人物：</p>
+<blockquote>
+<p><a target="_blank" rel="noopener" href="https://blog.udn.com/yestaipei/article"><em><strong>葉金川部落格</strong></em></a></p>
+<ul>
+<li><p>前健保署長的部落格網站，最後更新日期是 2015&#x2F;03&#x2F;02</p>
+</li>
+<li><p>近年他的文章散見於康健雜誌、董氏基金會等網站，不限於原本的部落格</p>
+</li>
+</ul>
+</blockquote>
+<p>這位是全民健保最早的推手之一，可惜我以前不關心這些議題，<del>因為我只關心我自己</del>所以不是很熟悉他。撇除媒體搧風點火和政治立場相關的爭議，在身心健康和健保醫療相關的領域我認為他的文章都蠻值得閱讀。</p>
+<h3 id="最早寫作-架站的原因"><a href="#最早寫作-架站的原因" class="headerlink" title="最早寫作&#x2F;架站的原因"></a>最早寫作&#x2F;架站的原因</h3><p><em>——話要袂講透支，阮目屎是撥未離——</em></p>
+<p><em>——夢迴 2023 年——</em></p>
+<p>搞得好像什麼鐵獅玉玲瓏還是講古節目似的。</p>
+<p>其實說起來有點好笑，但是以前想要每天寫作的動機是為了鼓勵小班家教學生每天做一些簡單的練習。那時候剛好在網路上看到一些雜談，關於<strong>複利效應、原子習慣、一萬小時理論</strong>之類的東西，就在自己也一知半解的情況下拿來燉雞湯請學生喝。當然光是這樣肯定是沒有任何說服力，所謂 <em>Actions speak louder than words</em> 行動比言語更有份量（網路可見不同意譯，如<em>事實勝於雄辯、坐而言不如起而行、行動勝過空談</em>，可以選自己喜歡的中文翻譯版本），我就決定自己也開始寫個 Medium 部落格之類的東西以身作則，讓年少輕狂的莘莘學子們見識見識沒用的大人的執行力<del>嘻嘻</del>。</p>
+<p>後來事實證明人只要不想做的事情就可以不做。學生不想寫我也拿他們沒辦法。</p>
+<p>我自己的燕雲十六聲都還沒辦法保持每日登入呢，遊戲都這樣了，更何況是每天學一點英文這麼沒意思的事情。我自己都做不到每天進步，怎麼可能要求學生呢？</p>
+<h3 id="過去的做法"><a href="#過去的做法" class="headerlink" title="過去的做法"></a>過去的做法</h3><p>之前我原本就因為好奇而辦了 Medium 帳號，也有段時間沉迷在上面瀏覽各種不同主題的文章——美其名曰為吸收新知，其實就是打發時間。</p>
+<p>那段時間我的做法就是每天登入 Medium ，然後開始敲鍵盤。一開始還可以找一些網路笑話或迷因來當梗／靈感來源，後來開始練習英文寫作就吃力了，直接請出 ChatGPT 當我的編輯與指導，順便幫我的英文作文評分。</p>
+<p>在不考慮產出品質的情況下，想要每天寫一點東西其實也不難。</p>
+<blockquote>
+<p>並沒有。不要瞎掰好嗎。</p>
+<p>——基德</p>
+</blockquote>
+<p>光是想廢文就夠難啦，挑戰要用英文寫更麻煩，不過至少有一點練習效果就是了。</p>
+<p>那段時間我常常會去看里茲螞蟻英文補習班的部落格文章，也會參考其他人學英文的心得。當然必不可少的就是字典網站了。網路時代查字典真的很方便，雖然查了就忘，忘了再查是常態。</p>
+<p>最後我大約寫了三個月，有些文章甚至還逼自己練習英文寫作。但是學生沒一個跟進的，看來我太高估了我的號召力XD</p>
+<p>至於架站，過去我就是因為找到了一個很喜歡的網站，發現那是用 GitHub 部署的靜態網頁，後面才一腳踩入這個坑。</p>
+<p>用 GitHub 部署靜態網頁有什麼重要特徵呢？基本上我記憶最深刻的只有一個點：**<code>免費</code>**。</p>
+<p>對於完完全全的初學者來說，可以免費使用又沒有太多硬性門檻要求的 GitHub Repository 算是極佳的敲門磚，網路上也有不少手把手教學網站。我記得當時我還參考了 Wordpress之類的，最後還是選擇了 GitHub 靜態網站入門。</p>
+<h3 id="當初參考的網站來源"><a href="#當初參考的網站來源" class="headerlink" title="當初參考的網站來源"></a>當初參考的網站來源</h3><p>技術方面的架站方式介紹文章我已經完全忘光了。很有意思的是，我到現在都清楚記得幾年前那個一開始讓我動心並且將 Medium 發布貼文轉為自行架設 GitHub 靜態網站的那個標的：</p>
+<blockquote>
+<p><a target="_blank" rel="noopener" href="https://guildmagesforum.tw/"><em><strong>Guildmages’ Forum 魔風集會所</strong></em></a></p>
+<ul>
+<li><p>和本文比較沒有關係，但是有興趣看看我是怎麼<del>抄襲</del>別人的網站的可以去看看人家架得有多好XD</p>
+</li>
+<li><p>喜歡魔法風雲會的也可以去參考看看<br>原本只是想找魔法風雲會相關的文章來看，結果因為看到好看的網站而入坑製作網站。也剛好那時候 Medium 寫了一小段時間，可能也覺得需要有所突破，就順勢而為從魔風集會所相關的網站製作關鍵字一路搜尋，開始找靜態網站製作、 Hexo 和 GitHub 相關的文章。</p>
+</li>
+</ul>
+</blockquote>
+<p>當時印象很深刻：魔風集會所累積的文章量還不是很多，參與的作者／魔風玩家也沒有現在這麼多。我曾經在他們的臉書頁面看到過簡介——<strong>那個網站是一個人搞定的</strong>。就算是套用模板框架再自己調整，一個人搞定網站和整理其他玩家的投稿也是作業量蠻大的。那可不是什麼賺錢的網站，應該純粹是用愛發電。</p>
+<p>為了創建這個網站查了一堆資料，最後記得最清楚的反而是初始動機。</p>
+<h2 id="前置作業：超過四小時的挑戰"><a href="#前置作業：超過四小時的挑戰" class="headerlink" title="前置作業：超過四小時的挑戰"></a>前置作業：超過四小時的挑戰</h2><p>身為一個和<strong>網頁工程師</strong>這種高科技產物完全絕緣的普通網路使用者，想重啟網站要處理的事務比我想要中的還要多。</p>
+<ol>
+<li>當年的參考資料我早就全部忘了，就算找回來也高機率不符合現在的環境。</li>
+<li>Hexo 和 GitHub 的使用方式？我好像得了失憶症。</li>
+<li>我有印象本地新增文檔、部署到 GitHub 都需要打開 cmd 用指令操作，但是詳情已經從腦海中流失。</li>
+</ol>
+<p>簡單一句話：原本就不熟的東西又好久沒用，我還能記得有 GitHub 就已經是極限啦。</p>
+<p>還好現在可以直接用 AI 工具輔助，我直接打開 ChatGPT 問「我想要把以前荒廢的網站重整，該怎麼操作？一步一步給我指引。首先要搞定環境建構。」</p>
+<p>除此之外我還要求每個步驟做完給我大概的完成進度百分比。可視化的進度條能夠給予一些微不足道的掌控感，讓人以為已經快要搞定一切了。</p>
+<h3 id="GitHub-部署靜態網站與-Visual-Studio-Code"><a href="#GitHub-部署靜態網站與-Visual-Studio-Code" class="headerlink" title="GitHub 部署靜態網站與 Visual Studio Code"></a>GitHub 部署靜態網站與 Visual Studio Code</h3><p>首先就是要找回自己的 GitHub 帳號。這就牽扯到一點：其實我記得自己有 GitHub 帳號，但是因為曾經只用來做靜態網站而已，其他功能我是一律不知道，也不清楚現在有哪些步驟要做。同理，我還有 Visual Studio Code 要更新，曾經我只用來寫部落格文章，只知道這軟體除了寫程式也能用來寫 Markdown 格式的文字檔，除此之外的認知都是一片空白。還好這兩個都還算好搞定。</p>
+<ol>
+<li>Visual Studio Code 只要把程式打開讓它自己跑更新就好了。未來或許還需要更多 plug-in ，但是那是以後的事。</li>
+<li>GitHub 帳號登入。搞定！</li>
+<li>cmd 相關。對我來說真正的卡關之處。</li>
+<li>GitHub Desktop 桌面版應用程式。居然有這玩意！</li>
+<li>環境建構完成後試著寫一篇文。</li>
+<li>測試網站是否順利部署</li>
+</ol>
+<p>看起來每個步驟都是一句話可以搞定，但是實際操作起來還是耗費了不少時間。所以這個大段落的標題才會強調<strong>前置作業超過四小時</strong>，即使都是照著指令操作， AI 也提供了每個步驟的簡要說明，真正花的時間還是挺多的。</p>
+<h3 id="ChatGPT-步步為營"><a href="#ChatGPT-步步為營" class="headerlink" title="ChatGPT 步步為營"></a>ChatGPT 步步為營</h3><p>現在有 AI 輔助工具的好處就在這了。像我這樣的技術小白也能夠完全只靠和 AI 一問一答要求它指導我一個步驟接著一個步驟做。在更新環境的時候需要使用 <code>cmd</code> 指令操作，這對不懂這些東西的人類可以說是十分反人類了。還好現在可以直接把下指令後的結果全部貼給 AI 分析，是否成功、有哪些地方出錯、更新需求等資訊 AI 都能很快把結論丟出來，有需要用哪些指令去追蹤、更新都可以從 ChatGPT 給我的回答中看到。</p>
+<p>但是即使如此，一個超過三年沒更新的網站也是需要很多步驟，還要反覆確認 npm 和 node.js 版本等等。這些名詞代表什麼我也不甚了解，還好需要用 <code>cmd</code> 介面處理的部分都可以用純文字的形式複製貼上，這裡我完全就是個無情的中間傳遞者，即使介面報錯了我也只是把整個 outcome 貼給 AI 幫我解。</p>
+<p>不得不說看 AI 一邊解釋，一邊在回答中生成當前解決問題的進度條百分比這件事情本身還蠻有意思的。</p>
+<p>四個多小時的操作值得，因為最後我的網站終於：</p>
+<ol>
+<li>能夠用 GitHub Desktop 部署，不用每次都在用指令部署新網站。</li>
+<li>順利完成一篇新的廢文。</li>
+<li>點開網站，正常運作無誤。</li>
+</ol>
+<p><strong>Mission Complete!</strong></p>
+<h3 id="引入AI輔助流程後的優點"><a href="#引入AI輔助流程後的優點" class="headerlink" title="引入AI輔助流程後的優點"></a>引入AI輔助流程後的優點</h3><p><em>最重要的就是在操作時遇到問題可以直接把看起來像一坨程式碼的東西全部複製貼上丟給 AI 看，問它這到底發生了什麼事。</em></p>
+<p>之前最怕的事情就是 <code>cmd</code> 介面跳錯誤訊息出來，就要頭痛了。<br>究竟是網站部署出問題？還是哪個套件出錯？環境或套件需要更新？能不能找到對應的指令？</p>
+<p>這就很符合前面所述：使用工具耗費的心力成本已經大於架網站和寫作分享的樂趣。</p>
+<p>現在至少這些都可以外包給 AI 幫我處理了，耗費的心力少很多。</p>
+<p>更重要的是 AI 教我怎麼用 GitHub Desktop 工具，現在可以用桌面圖像程式部署網站，不用再像之前一樣每次都要查指令啦。對我來說這真是重大更新，簡直就像以前棄坑的遊戲突然死灰復燃更新了。<br><strong><del>就是在說你，暴雪英霸！</del></strong></p>
+<h2 id="後續的寫作流程是否能夠改善？"><a href="#後續的寫作流程是否能夠改善？" class="headerlink" title="後續的寫作流程是否能夠改善？"></a>後續的寫作流程是否能夠改善？</h2><p>所謂的 Writer’s block 通常是指寫作者文思枯竭難以下筆的狀態。<br>而我之前的遭遇比較近似於啟動摩擦力太大導致放棄。</p>
+<p>目前實際操作感覺無論是部署流程還是環境維護的工作都降低了不少，<strong>看來要未來面對的可能就是真正的 Writer’s block 了</strong>。</p>
+<h2 id="和其他平台比較"><a href="#和其他平台比較" class="headerlink" title="和其他平台比較"></a>和其他平台比較</h2><p>這邊僅憑個人印象，每個平台都有獨特的優點，很多時候不是哪個平台比較好，而是哪個平台更符合使用者的需求。</p>
+<h3 id="Medium"><a href="#Medium" class="headerlink" title="Medium"></a>Medium</h3><p>曾經的心頭好，寫作介面點開就是所見及所得一片空白文檔。</p>
+<p>對我來說有個很好的優點：插入圖片很方便。</p>
+<p>可以直覺複製貼上圖片這點真的超便利！</p>
+<p>某種程度來說，放棄這個平台、改成自建網站純粹是自己給自己找麻煩吧XD</p>
+<h3 id="Notion"><a href="#Notion" class="headerlink" title="Notion"></a>Notion</h3><p>曾經的心頭好，但是操作工具的學習成本對我來說有點高。</p>
+<p>我為了用好這個平台，花了不少時間去找心儀的模板，也有去圖書館借相關書籍來看，甚至我自己也買過書。</p>
+<p>Notion 一大優勢應該是它的 Database 模板？可惜這個我沒學會怎麼用，即使套用別人的模板，自己操作的時候也覺得不太順手。</p>
+<p>另外最近 Notion 給我一種越來越臃腫的錯覺。我認識唯一會用 Notion 的人已經在學新工具啦XD</p>
+<h2 id="最後的小碎念"><a href="#最後的小碎念" class="headerlink" title="最後的小碎念"></a>最後的小碎念</h2><p>其實今天有稍微和專業人士聊了一下，我還忍不住吐槽了：</p>
+<blockquote>
+<p>比起用一堆工具，我手邊那本傳統筆記本可能還更實在。打電動的時候都還能順手拿起來寫幾個字。</p>
+</blockquote>
+<p>這有點像當初聽一位很厲害的英文老師前輩說的話：無論用什麼APP學習，能夠用得下去才是最重要的，不要一直換工具結果忘記了學習的本質。</p>
+<p>之前我一開始由 Medium 平台入門，從一天寫一些覺得很輕鬆到後面想要自建網站這步就卡了一段時間。那時候沒有AI輔助，完全就是找別人寫的教學依樣畫葫蘆一步一步做。從學著使用 <code>cmd</code> 介面開始，在完全不懂指令的狀態下全部複製貼上操作。後面即使比較上手了，也因為步驟繁瑣，逐漸覺得維護與操作工具的時間成本大於打造自己平台的樂趣，到最後終於受不了放棄，甚至連原本的 Medium 都不寫了。</p>
+<p>按照那位英文老師前輩的說法，我當時就是掉進操作工具的陷阱爬不出來，最後連「每天寫點東西紀錄」的初衷都拋諸腦後。</p>
+<p><strong>這次希望能夠盡可能略縮與簡化花費在環境部署、釐清工具程式用法和其他可能相關細節項目的時間，而能夠真正把比較多的心力花在寫作、構想與分享上面。</strong></p>
+
+		</div>
+
+		
+		<div class="post-copyright-info w-full my-8 px-2 sm:px-6 md:px-8">
+			<div class="article-copyright-info-container">
+    <ul>
+        <li><strong>Title:</strong> 網站重新開張——咚咚隆咚鏘！哇咚鏘不西鏘！</li>
+        <li><strong>Author:</strong> ThomasL@KH AKA 美齡</li>
+        <li><strong>Created at
+                :</strong> 2026-12-10 20:46:07</li>
+        
+            <li>
+                <strong>Updated at
+                    :</strong> 2026-12-12 16:05:55
+            </li>
+        
+        <li>
+            <strong>Link:</strong> https://thomaslatkh.github.io/2026/12/10/20261210/
+        </li>
+        <li>
+            <strong>
+                License:
+            </strong>
+            
+
+            
+                This work is licensed under <a class="license" target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-sa/4.0">CC BY-NC-SA 4.0</a>.
+            
+        </li>
+    </ul>
+</div>
+
+		</div>
+		
+
+		
+		<ul class="post-tags-box text-lg mt-1.5 flex-wrap justify-center flex md:hidden">
+			
+			<li class="tag-item mx-0.5">
+				<a href="/tags/%E9%83%A8%E8%90%BD%E6%A0%BC/">#部落格</a>&nbsp;
+			</li>
+			
+			<li class="tag-item mx-0.5">
+				<a href="/tags/%E7%B6%B2%E7%AB%99/">#網站</a>&nbsp;
+			</li>
+			
+		</ul>
+		
+
+		
+
+		
+		<div class="article-nav my-8 flex justify-between items-center px-2 sm:px-6 md:px-8">
+			
+			
+			<div class="article-next border-border-color shadow-redefine-flat shadow-shadow-color-2 rounded-medium px-4 py-2 hover:shadow-redefine-flat-hover hover:shadow-shadow-color-2">
+				<a class="next" rel="next" href="/2026/12/10/%E9%AC%BC%E8%A9%B1%E9%80%A3%E7%AF%87%EF%BC%8C%E9%87%8D%E6%96%B0%E9%96%8B%E5%BC%B5/">
+					<span class="title flex justify-center items-center">
+						<span class="post-nav-title-item truncate max-w-48">鬼話連篇，重新開張</span>
+						<span class="post-nav-item">Next posts</span>
+					</span>
+					<span class="right arrow-icon flex justify-center items-center">
+						<i class="fa-solid fa-chevron-right"></i>
+					</span>
+				</a>
+			</div>
+			
+		</div>
+		
+
+
+		
+		<div class="comment-container px-2 sm:px-6 md:px-8 pb-8">
+			<div class="comments-container mt-10 w-full ">
+    <div id="comment-anchor" class="w-full h-2.5"></div>
+    <div class="comment-area-title w-full my-1.5 md:my-2.5 text-xl md:text-3xl font-bold">
+        Comments
+    </div>
+    
+
+        
+            
+    <div id="waline"></div>
+    <script type="module" data-swup-reload-script>
+      import { init } from '/js/libs/waline.js';
+
+      (function() {
+        const startPath = location.pathname;
+        const startTime = Date.now();
+        const retryDelay = 200;
+        const retryLimit = 5000;
+
+        const runWaline = () => {
+          if (location.pathname !== startPath) {
+            return;
+          }
+
+          const container = document.getElementById('waline');
+          if (!container) {
+            if (Date.now() - startTime < retryLimit) {
+              setTimeout(runWaline, retryDelay);
+            }
+            return;
+          }
+
+          if (window.redefineWalineInstance?.destroy) {
+            window.redefineWalineInstance.destroy();
+          }
+
+          container.innerHTML = '';
+          window.redefineWalineInstance = init({
+            el: '#waline',
+            serverURL: 'https://example.example.com',
+            path: location.pathname,
+            dark: 'body[class~="dark-mode"]',
+            reaction: false,
+            requiredMeta: ['nick', 'mail'],
+            emoji: [],
+                      lang: 'zh-CN',
+          recaptchaV3Key: 'wasd',
+          });
+        };
+
+        runWaline();
+      })();
+    </script>
+
+
+
+        
+    
+</div>
+
+		</div>
+		
+	</div>
+
+	
+	<div class="toc-content-container">
+		<div class="post-toc-wrap">
+	<div class="post-toc">
+		<div class="toc-title">On this page</div>
+		<div class="page-title">網站重新開張——咚咚隆咚鏘！哇咚鏘不西鏘！</div>
+		<ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%82%BA%E4%BB%80%E9%BA%BC%E6%83%B3%E8%A6%81%E9%87%8D%E6%96%B0%E9%96%8B%E5%BC%B5%EF%BC%9F"><span class="nav-text">為什麼想要重新開張？</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%88%A5%E4%BA%BA%E7%9A%84%E7%B6%B2%E7%AB%99"><span class="nav-text">別人的網站</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%9C%80%E6%97%A9%E5%AF%AB%E4%BD%9C-%E6%9E%B6%E7%AB%99%E7%9A%84%E5%8E%9F%E5%9B%A0"><span class="nav-text">最早寫作&#x2F;架站的原因</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%81%8E%E5%8E%BB%E7%9A%84%E5%81%9A%E6%B3%95"><span class="nav-text">過去的做法</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%95%B6%E5%88%9D%E5%8F%83%E8%80%83%E7%9A%84%E7%B6%B2%E7%AB%99%E4%BE%86%E6%BA%90"><span class="nav-text">當初參考的網站來源</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%89%8D%E7%BD%AE%E4%BD%9C%E6%A5%AD%EF%BC%9A%E8%B6%85%E9%81%8E%E5%9B%9B%E5%B0%8F%E6%99%82%E7%9A%84%E6%8C%91%E6%88%B0"><span class="nav-text">前置作業：超過四小時的挑戰</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#GitHub-%E9%83%A8%E7%BD%B2%E9%9D%9C%E6%85%8B%E7%B6%B2%E7%AB%99%E8%88%87-Visual-Studio-Code"><span class="nav-text">GitHub 部署靜態網站與 Visual Studio Code</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#ChatGPT-%E6%AD%A5%E6%AD%A5%E7%82%BA%E7%87%9F"><span class="nav-text">ChatGPT 步步為營</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%BC%95%E5%85%A5AI%E8%BC%94%E5%8A%A9%E6%B5%81%E7%A8%8B%E5%BE%8C%E7%9A%84%E5%84%AA%E9%BB%9E"><span class="nav-text">引入AI輔助流程後的優點</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%BE%8C%E7%BA%8C%E7%9A%84%E5%AF%AB%E4%BD%9C%E6%B5%81%E7%A8%8B%E6%98%AF%E5%90%A6%E8%83%BD%E5%A4%A0%E6%94%B9%E5%96%84%EF%BC%9F"><span class="nav-text">後續的寫作流程是否能夠改善？</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%92%8C%E5%85%B6%E4%BB%96%E5%B9%B3%E5%8F%B0%E6%AF%94%E8%BC%83"><span class="nav-text">和其他平台比較</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#Medium"><span class="nav-text">Medium</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Notion"><span class="nav-text">Notion</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%9C%80%E5%BE%8C%E7%9A%84%E5%B0%8F%E7%A2%8E%E5%BF%B5"><span class="nav-text">最後的小碎念</span></a></li></ol>
+
+	</div>
+</div>
+	</div>
+	
+</div>
+
+			</div>
+
+			
+		</div>
+
+		<div class="main-content-footer">
+			<footer class="footer mt-5 py-5 h-auto text-base text-third-text-color relative border-t-2 border-t-border-color">
+    <div class="info-container py-3 text-center">
+        
+        <div class="text-center">
+            &copy;
+            
+              <span>2023</span>
+              -
+            
+            2026&nbsp;&nbsp;<i class="fa-solid fa-heart fa-beat" style="--fa-animation-duration: 0.5s; color: #f54545"></i>&nbsp;&nbsp;<a href="/">ThomasL@KH AKA 美齡</a>
+            
+                
+                <p class="post-count space-x-0.5">
+                    <span>
+                        46 posts in total
+                    </span>
+                    
+                        <span>
+                            52.9k words in total
+                        </span>
+                    
+                </p>
+            
+        </div>
+        
+            <script data-swup-reload-script src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+            <div class="relative text-center lg:absolute lg:right-[20px] lg:top-1/2 lg:-translate-y-1/2 lg:text-right">
+                
+                    <span id="busuanzi_container_site_uv" class="lg:!block">
+                        <span class="text-sm">VISITOR COUNT</span>
+                        <span id="busuanzi_value_site_uv"></span>
+                    </span>
+                
+                
+                    <span id="busuanzi_container_site_pv" class="lg:!block">
+                        <span class="text-sm">TOTAL PAGE VIEWS</span>
+                        <span id="busuanzi_value_site_pv"></span>
+                    </span>
+                
+            </div>
+        
+        <div class="relative text-center lg:absolute lg:left-[20px] lg:top-1/2 lg:-translate-y-1/2 lg:text-left">
+            <span class="lg:block text-sm">POWERED BY <?xml version="1.0" encoding="utf-8"?><!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd"><svg class="relative top-[2px] inline-block align-baseline" version="1.1" id="圖層_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" width="1rem" height="1rem" viewBox="0 0 512 512" enable-background="new 0 0 512 512" xml:space="preserve"><path fill="#0E83CD" d="M256.4,25.8l-200,115.5L56,371.5l199.6,114.7l200-115.5l0.4-230.2L256.4,25.8z M349,354.6l-18.4,10.7l-18.6-11V275H200v79.6l-18.4,10.7l-18.6-11v-197l18.5-10.6l18.5,10.8V237h112v-79.6l18.5-10.6l18.5,10.8V354.6z"/></svg><a target="_blank" class="text-base" href="https://hexo.io">Hexo</a></span>
+            <span class="text-sm lg:block">THEME&nbsp;<a class="text-base" target="_blank" href="https://github.com/EvanNotFound/hexo-theme-redefine">Redefine v2.9.0</a></span>
+        </div>
+        
+        
+            <div>
+                Blog up for <span class="odometer" id="runtime_days" ></span> days <span class="odometer" id="runtime_hours"></span> hrs <span class="odometer" id="runtime_minutes"></span> Min <span class="odometer" id="runtime_seconds"></span> Sec
+            </div>
+        
+        
+            <script data-swup-reload-script>
+                try {
+                    function odometer_init() {
+                    const elements = document.querySelectorAll('.odometer');
+                    elements.forEach(el => {
+                        new Odometer({
+                            el,
+                            format: '( ddd).dd',
+                            duration: 200
+                        });
+                    });
+                    }
+                    odometer_init();
+                } catch (error) {}
+            </script>
+        
+        
+        
+    </div>  
+</footer>
+		</div>
+	</div>
+
+	
+	<div class="post-tools">
+		<div class="post-tools-container">
+	<ul class="article-tools-list">
+		<!-- TOC aside toggle -->
+		
+		<li class="right-bottom-tools page-aside-toggle">
+			<i class="fa-regular fa-outdent"></i>
+		</li>
+		
+
+		<!-- go comment -->
+		
+		<li class="go-comment">
+			<i class="fa-regular fa-comments"></i>
+		</li>
+		
+	</ul>
+</div>
+	</div>
+	
+
+	<div class="right-side-tools-container">
+		<div class="side-tools-container">
+	<ul class="hidden-tools-list">
+		<li class="right-bottom-tools tool-font-adjust-plus flex justify-center items-center">
+			<i class="fa-regular fa-magnifying-glass-plus"></i>
+		</li>
+
+		<li class="right-bottom-tools tool-font-adjust-minus flex justify-center items-center">
+			<i class="fa-regular fa-magnifying-glass-minus"></i>
+		</li>
+
+		<li class="right-bottom-tools tool-dark-light-toggle flex justify-center items-center">
+			<i class="fa-regular fa-moon"></i>
+		</li>
+
+		<!-- rss -->
+		
+
+		
+
+		<li class="right-bottom-tools tool-scroll-to-bottom flex justify-center items-center">
+			<i class="fa-regular fa-arrow-down"></i>
+		</li>
+	</ul>
+
+	<ul class="visible-tools-list">
+		<li class="right-bottom-tools toggle-tools-list flex justify-center items-center">
+			<i class="fa-regular fa-cog fa-spin"></i>
+		</li>
+		
+		<li class="right-bottom-tools tool-scroll-to-top flex justify-center items-center">
+			<i class="arrow-up fas fa-arrow-up"></i>
+			<span class="percent"></span>
+		</li>
+		
+		
+	</ul>
+</div>
+	</div>
+
+	<div class="image-viewer-container" role="dialog" aria-modal="true" aria-label="Image viewer">
+	<button class="image-viewer-close" type="button" aria-label="Close">
+		<i class="fa-solid fa-xmark"></i>
+	</button>
+	<button class="image-viewer-prev" type="button" aria-label="Prev">
+		<i class="fa-solid fa-chevron-left"></i>
+	</button>
+	<div class="image-viewer-frame">
+		<img src="" alt="">
+	</div>
+	<div class="image-viewer-exif-panel hidden absolute left-1/2 bottom-20 -translate-x-1/2 w-[min(92vw,420px)] max-h-[60vh] overflow-hidden rounded-2xl bg-background-color-transparent-80 p-4 text-left shadow-redefine-flat backdrop-blur-md" role="dialog" aria-label="EXIF" aria-hidden="true">
+		<div class="flex items-center justify-between mb-3">
+			<span class="text-sm font-semibold text-first-text-color">EXIF</span>
+			<button class="image-viewer-exif-close flex h-8 w-8 items-center justify-center rounded-full bg-background-color-transparent-80 text-first-text-color transition hover:bg-background-color-transparent-40" type="button" aria-label="Close">
+				<i class="fa-solid fa-xmark text-[0.65rem]"></i>
+			</button>
+		</div>
+		<div class="image-viewer-exif-cards grid grid-cols-1 sm:grid-cols-2 gap-3 max-h-[50vh] overflow-y-auto pr-1 scrollbar-hide"></div>
+		<template class="image-viewer-exif-card-template">
+			<div class="rounded-lg bg-background-color-transparent-40 px-3 py-2">
+				<div class="image-viewer-exif-card-header flex items-center gap-2 mb-1">
+					<i class="image-viewer-exif-card-icon fa-solid fa-circle-info text-xs text-third-text-color"></i>
+					<div class="image-viewer-exif-card-title text-xs font-semibold text-first-text-color"></div>
+				</div>
+				<div class="image-viewer-exif-card-items flex flex-col gap-1"></div>
+			</div>
+		</template>
+	</div>
+	<button class="image-viewer-exif-toggle flex items-center gap-2 hidden absolute left-1/2 bottom-6 -translate-x-1/2 rounded-full border border-border-color bg-background-color-transparent-80 px-4 py-2 text-first-text-color backdrop-blur-md transition hover:bg-background-color-transparent-40" type="button" aria-label="EXIF" aria-expanded="false">
+		<i class="fa-solid fa-circle-info text-xs"></i>
+		<span class="text-xs font-semibold uppercase tracking-wider">EXIF</span>
+	</button>
+	<button class="image-viewer-next" type="button" aria-label="Next">
+		<i class="fa-solid fa-chevron-right"></i>
+	</button>
+</div>
+
+
+	
+	<div class="search-pop-overlay">
+	<div class="popup search-popup">
+		<div class="search-header">
+			<span class="search-input-field-pre">
+				<i class="fa-solid fa-keyboard"></i>
+			</span>
+			<div class="search-input-container">
+				<input autocomplete="off" autocorrect="off" autocapitalize="off" placeholder="Search..." spellcheck="false" type="search" class="search-input">
+			</div>
+			<span class="popup-btn-close">
+				<i class="fa-solid fa-times"></i>
+			</span>
+		</div>
+		<div id="search-result">
+			<div id="no-result">
+				<i class="fa-solid fa-spinner fa-spin-pulse fa-5x fa-fw"></i>
+			</div>
+		</div>
+	</div>
+</div>
+	
+
+</main>
+
+
+
+<script src="/js/build/libs/Swup.min.js"></script>
+
+<script src="/js/build/libs/SwupSlideTheme.min.js"></script>
+
+<script src="/js/build/libs/SwupScriptsPlugin.min.js"></script>
+
+<script src="/js/build/libs/SwupProgressPlugin.min.js"></script>
+
+<script src="/js/build/libs/SwupScrollPlugin.min.js"></script>
+
+<script src="/js/build/libs/SwupPreloadPlugin.min.js"></script>
+
+<script>
+    window.swup = new Swup({
+        plugins: [
+            new SwupScriptsPlugin({
+                optin: true,
+            }),
+            new SwupProgressPlugin(),
+            new SwupScrollPlugin({
+                offset: 80,
+            }),
+            new SwupSlideTheme({
+                mainElement: ".main-content-body",
+            }),
+            new SwupPreloadPlugin(),
+        ],
+        containers: ["#swup"],
+    });
+
+    window.dispatchEvent(
+        new CustomEvent("redefine:swup:ready", {
+            detail: {
+                swup: window.swup,
+            },
+        }),
+    );
+</script>
+
+
+
+
+	
+<script src="/js/build/main.js" type="module"></script>
+
+
+
+    
+<script src="/js/build/libs/odometer.min.js"></script>
+
+    
+<link rel="stylesheet" href="/assets/odometer-theme-minimal.css">
+
+
+
+
+
+
+
+  
+<script src="/js/build/libs/Typed.min.js"></script>
+
+
+
+
+
+
+
+
+
+
+<script src="/js/build/libs/moment-with-locales.min.js" data-swup-reload-script=""></script>
+
+
+
+	
+</body>
+
+</html>
