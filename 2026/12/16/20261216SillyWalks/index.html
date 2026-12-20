@@ -1,0 +1,1335 @@
+<!DOCTYPE html>
+<html lang="en,zh-TW,default">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="keywords" content="Gaming 遊戲,Language 語言,Reading 閱讀,Life 生活">
+    
+    
+    <meta name="author" content="ThomasL@KH AKA 美齡">
+    
+    <!-- Completely eliminate flash of wrong theme -->
+    <script>
+        (function() {
+            const THEME_KEY = "REDEFINE-THEME-STATUS";
+            const DARK = "dark", LIGHT = "light";
+            
+            // Get preferred theme
+            function getTheme() {
+                try {
+                    const saved = localStorage.getItem(THEME_KEY);
+                    if (saved) {
+                        const { isDark } = JSON.parse(saved);
+                        return isDark ? DARK : LIGHT;
+                    }
+                } catch (e) {}
+                
+                return matchMedia("(prefers-color-scheme: dark)").matches ? DARK : LIGHT;
+            }
+            
+            // Apply theme to document
+            function applyTheme(theme) {
+                const isDark = theme === DARK;
+                const root = document.documentElement;
+                
+                // Set classes for compatibility
+                root.classList.add(theme);
+                root.classList.remove(isDark ? LIGHT : DARK);
+                root.style.colorScheme = theme;
+            }
+            
+            // Initial application
+            const theme = getTheme();
+            applyTheme(theme);
+            
+            // Listen for system preference changes
+            matchMedia("(prefers-color-scheme: dark)").addEventListener("change", ({ matches }) => {
+                // Only update if using system preference (no localStorage entry)
+                if (!localStorage.getItem(THEME_KEY)) {
+                    applyTheme(matches ? DARK : LIGHT);
+                }
+            });
+            
+            // Set body classes ASAP (before DOMContentLoaded)
+            (function() {
+                const addBodyClass = () => {
+                    const b = document.body;
+                    if (!b) return false;
+                    b.classList.add(theme + "-mode");
+                    return true;
+                };
+
+                // Try immediately
+                if (addBodyClass()) return;
+
+                // Observe until body exists
+                const mo = new MutationObserver(() => {
+                    if (addBodyClass()) mo.disconnect();
+                });
+                mo.observe(document.documentElement, { childList: true, subtree: true });
+            })();
+        })();
+    </script>
+    
+    <!-- preconnect -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    
+    <!--- Seo Part-->
+    
+    <link rel="canonical" href="https://thomaslatkh.github.io/2026/12/16/20261216sillywalks/"/>
+    <meta name="robots" content="index,follow">
+    <meta name="googlebot" content="index,follow">
+    <meta name="revisit-after" content="1 days">
+    
+    
+        
+        <meta name="description" content="Hexo Theme Redefine, Redefine Your Hexo Journey.">
+<meta property="og:type" content="article">
+<meta property="og:title" content=" 環保蛙鏡、泳池漫步、愚蠢步伐、英國期刊 ">
+<meta property="og:url" content="https://thomaslatkh.github.io/2026/12/16/20261216SillyWalks/index.html">
+<meta property="og:site_name" content="美齡鬼話連篇 [九幽萬鬼]">
+<meta property="og:description" content="Hexo Theme Redefine, Redefine Your Hexo Journey.">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://thomaslatkh.github.io/images/redefine-og.webp">
+<meta property="article:published_time" content="2026-12-16T05:50:29.000Z">
+<meta property="article:modified_time" content="2026-12-20T13:36:42.153Z">
+<meta property="article:author" content="ThomasL@KH AKA 美齡">
+<meta property="article:tag" content="British Humour">
+<meta property="article:tag" content="Monty Python">
+<meta property="article:tag" content="日常">
+<meta property="article:tag" content="英國研究">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://thomaslatkh.github.io/images/redefine-og.webp">
+    
+    
+    <!--- Icon Part-->
+    <link rel="icon" type="image/png" href="/images/YT_logo.png" sizes="192x192">
+    <link rel="apple-touch-icon" sizes="180x180" href="/images/YT_logo.png">
+    <meta name="theme-color" content="#2E59A7">
+    <link rel="shortcut icon" href="/images/YT_logo.png">
+    <!--- Page Info-->
+    
+    <title>
+        
+             環保蛙鏡、泳池漫步、愚蠢步伐、英國期刊  | 美齡鬼話連篇 [九幽萬鬼]
+        
+    </title>
+
+    
+<link rel="stylesheet" href="/fonts/Chillax/chillax.css">
+
+
+    <!--- Inject Part-->
+    
+
+    
+<link rel="stylesheet" href="/css/style.css">
+
+
+    
+        
+<link rel="stylesheet" href="/css/build/tailwind.css">
+
+    
+
+    
+<link rel="stylesheet" href="/fonts/GeistMono/geist-mono.css">
+
+    
+<link rel="stylesheet" href="/fonts/Geist/geist.css">
+
+    <!--- Font Part-->
+    
+    
+    
+    
+    
+    
+        
+<script src="/js/build/libs/anime.min.js"></script>
+
+    
+
+    <script id="hexo-configurations">
+    window.config = {"hostname":"thomaslatkh.github.io","root":"/","language":["en","zh-TW","default"],"path":"search.json"};
+    window.theme = {"articles":{"style":{"font_size":"16px","line_height":1.5,"image_border_radius":"14px","image_alignment":"center","image_caption":false,"link_icon":true,"delete_mask":false,"title_alignment":"left","headings_top_spacing":{"h1":"3.2rem","h2":"2.4rem","h3":"1.9rem","h4":"1.6rem","h5":"1.4rem","h6":"1.3rem"}},"word_count":{"enable":true,"count":true,"min2read":true},"author_label":{"enable":true,"auto":false,"list":[]},"code_block":{"copy":true,"style":"mac","highlight_theme":{"light":"github","dark":"vs2015"},"font":{"enable":false,"family":null,"url":null}},"toc":{"enable":true,"max_depth":3,"number":false,"expand":true,"init_open":true},"copyright":{"enable":true,"default":"cc_by_nc_sa"},"lazyload":true,"pangu_js":false,"recommendation":{"enable":false,"title":null,"limit":3,"mobile_limit":2,"placeholder":"/images/wallhaven-wqery6-light.webp","skip_dirs":[]}},"colors":{"primary":"#2E59A7","secondary":null,"default_mode":"light"},"global":{"fonts":{"chinese":{"enable":false,"family":null,"url":null},"english":{"enable":false,"family":null,"url":null},"title":{"enable":false,"family":null,"url":null}},"content_max_width":"1000px","sidebar_width":"210px","hover":{"shadow":true,"scale":false},"scroll_progress":{"bar":false,"percentage":true},"website_counter":{"url":"https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js","enable":true,"site_pv":true,"site_uv":true,"post_pv":true},"single_page":true,"preloader":true,"side_tools":{"gear_rotation":true,"auto_expand":false},"open_graph":{"enable":true,"image":"/images/redefine-og.webp","description":"Hexo Theme Redefine, Redefine Your Hexo Journey."},"google_analytics":{"enable":false,"id":null}},"home_banner":{"enable":true,"style":"fixed","image":{"light":"/images/castle.png","dark":"/images/candle.png"},"title":"美齡鬼話連篇 [九幽萬鬼]","subtitle":{"text":["打不死我的，一直在打我"],"hitokoto":{"enable":false,"show_author":false,"api":"https://v1.hitokoto.cn"},"typing_speed":100,"backing_speed":80,"starting_delay":500,"backing_delay":1500,"loop":true,"smart_backspace":true},"text_color":{"light":"#fff","dark":"#d1d1b6"},"text_style":{"title_size":"2.8rem","subtitle_size":"1.5rem","line_height":1.2},"custom_font":{"enable":false,"family":null,"url":null},"social_links":{"enable":true,"style":"default","links":[{"icon":"fa-brands fa-medium","url":"https://medium.com/@3106261118"},{"icon":"fa-brands fa-twitter","url":null},{"icon":"fa-solid fa-at","url":"you@example.com"},{"icon":"fa-brands fa-telegram","url":null},{"icon":"/images/custom-icon.svg","url":null}],"qrs":[{"icon":"fa-brands fa-weixin","qr":null},{"icon":"/images/custom-icon.svg","qr":null}]}},"plugins":{"feed":{"enable":false},"aplayer":{"enable":false,"type":"fixed","audios":[{"name":null,"artist":null,"url":null,"cover":null,"lrc":null}]},"mermaid":{"enable":false,"version":"9.3.0","theme":{"light":"default","dark":"dark"}}},"version":"2.9.0","navbar":{"auto_hide":false,"color":{"left":"#f78736","right":"#367df7","transparency":35},"width":{"home":"1200px","pages":"1000px"},"links":{"Home":{"path":"/","icon":"fa-regular fa-house"},"Tags":{"path":"/tags","icon":"fa-solid fa-tags"},"Categories":{"icon":"fa-solid fa-folder","path":"/categories"},"Links":{"icon":"fa-regular fa-link","submenus":{"Medium":"https://medium.com/@3106261118"}}},"search":{"enable":true,"preload":true}},"page_templates":{"friends_column":2,"tags_style":"blur","masonry":{"batch_size":12,"initial_batch_size":24}},"home":{"sidebar":{"enable":true,"position":"left","first_item":"menu","announcement":null,"show_on_mobile":true,"links":{"Tags":{"path":"/tags","icon":"fa-regular fa-tags"},"Categories":{"path":"/categories","icon":"fa-regular fa-folder"}}},"article_date_format":"auto","excerpt_length":200,"categories":{"enable":true,"limit":3},"tags":{"enable":true,"limit":3}},"footer":{"runtime":true,"icon":"<i class=\"fa-solid fa-heart fa-beat\" style=\"--fa-animation-duration: 0.5s; color: #f54545\"></i>","start":"2023/12/12 20:00:00","statistics":true,"customize":null,"icp":{"enable":false,"number":null,"url":null}},"footerStart":"2023/12/12 20:00:00","mermaid":{"style":{"light":"default","dark":"dark"}}};
+    window.lang_ago = {"second":"%s seconds ago","minute":"%s minutes ago","hour":"%s hours ago","day":"%s days ago","week":"%s weeks ago","month":"%s months ago","year":"%s years ago"};
+    window.i18n = {"search":"Search...","toc":"On this page","prev":"Prev","next":"Next","prev_posts":"Prev posts","next_posts":"Next posts","page":"Page %d","recent_posts":"Recent Posts","share":"Share","powered_by":"POWERED BY %s","theme":"THEME","rss_feed":"RSS Feed","category":"Category","categories":"Categories","tag":"Tag","tags":"Tags","post":"Post","posts":"Posts","tagcloud":"Tag Cloud","comment":"Comment","comments":"Comments","home":"Home","archive":"Archive","archives":"Archives","top":"TOP","sticky":"Sticky","go-back-home":"Go Back Home","masonry_loading":"Loading photos...","image_viewer":"Image viewer","close":"Close","exif":{"title":"EXIF","cards":{"camera":"Camera","lens":"Lens","exposure":"Exposure","other":"Other"},"fields":{"make":"Brand","model":"Model","date_taken":"Date taken","lens_model":"Lens","focal_length":"Focal length","focus_mode":"Focus mode","shutter":"Shutter","aperture":"Aperture","iso":"ISO","exposure_program":"Exposure program","exposure_compensation":"Exposure compensation","metering_mode":"Metering mode","flash":"Flash","white_balance":"White balance","latitude":"Latitude","longitude":"Longitude","altitude":"Altitude"},"status":{"loading":"Loading...","no_exif":"No EXIF available","library_missing":"EXIF library not loaded","image_source_missing":"Image source unavailable","unavailable":"EXIF unavailable (blocked by CORS or missing metadata)","flag_unavailable":"EXIF unavailable"}},"about":"About","changelog":"Changelog","links":"Links","link":"Link","friends":"Friends","friend":"Friend","timeline":"Timeline","shuoshuo":"Shuoshuo","bookmarks":"Bookmarks","site_uv":"VISITOR COUNT","site_pv":"TOTAL PAGE VIEWS","read_more":"Read more","wordcount":"Words","min2read":"Mins","status":"Status","runtime":"Blog up for","days":"days","hours":"hrs","minutes":"Min","seconds":"Sec","optimized_by":"and Optimized by Evan","rights":"All Rights Reserved","site_posts":"%s posts in total","site_wordcount":"%s words in total","copyright":{"author":"Author","title":"Title","link":"Link","create_time":"Created at","update_time":"Updated at","license_title":"License","license_content":"This work is licensed under %s.","all_rights_reserved":"All Rights Reserved &#169; %s","public_domain":"This work is in the public domain."},"ago":{"second":"%s seconds ago","minute":"%s minutes ago","hour":"%s hours ago","day":"%s days ago","week":"%s weeks ago","month":"%s months ago","year":"%s years ago"},"create_time":"Created","update_time":"Updated","expired":"This post is written %s days ago, and the content may not be up to date."};
+    window.data = {"masonry":false};
+  </script>
+    
+    <!--- Fontawesome Part-->
+    
+<link rel="stylesheet" href="/fontawesome/fontawesome.min.css">
+
+    
+<link rel="stylesheet" href="/fontawesome/brands.min.css">
+
+    
+<link rel="stylesheet" href="/fontawesome/solid.min.css">
+
+    
+<link rel="stylesheet" href="/fontawesome/regular.min.css">
+
+    
+    
+    
+    
+<meta name="generator" content="Hexo 8.1.2"></head>
+
+
+<body>
+	<div class="progress-bar-container">
+	
+
+	
+	<span class="pjax-progress-bar"></span>
+	<!--        <span class="swup-progress-icon">-->
+	<!--            <i class="fa-solid fa-circle-notch fa-spin"></i>-->
+	<!--        </span>-->
+	
+</div>
+
+<style>
+    :root {
+        --preloader-background-color: #fff;
+        --preloader-text-color: #000;
+    }
+
+    @media (prefers-color-scheme: dark) {
+        :root {
+            --preloader-background-color: #202124;
+            --preloader-text-color: #fff;
+        }
+    }
+
+    @media (prefers-color-scheme: light) {
+        :root {
+            --preloader-background-color: #fff;
+            --preloader-text-color: #000;
+        }
+    }
+
+    @media (max-width: 600px) {
+        .ml13 {
+            font-size: 2.6rem !important; /* Adjust this value as needed */
+        }
+    }
+
+    .preloader {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem; /* Tailwind 'gap-4' is 1rem */
+        align-items: center;
+        justify-content: center;
+        position: fixed;
+        padding: 12px;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh; /* 'h-screen' is 100% of the viewport height */
+        background-color: var(--preloader-background-color);
+        z-index: 1100; /* 'z-[1100]' sets the z-index */
+        transition: opacity 0.2s ease-in-out;
+    }
+
+    .ml13 {
+        font-size: 3.2rem;
+        /* text-transform: uppercase; */
+        color: var(--preloader-text-color);
+        letter-spacing: -1px;
+        font-weight: 500;
+        font-family: 'Chillax-Variable', sans-serif;
+        text-align: center;
+    }
+
+    .ml13 .word {
+        display: inline-flex;
+        flex-wrap: wrap;
+        white-space: nowrap;
+    }
+
+    .ml13 .letter {
+        display: inline-block;
+        line-height: 1em;
+    }
+</style>
+
+<div class="preloader">
+    <h2 class="ml13">
+        美齡鬼話連篇 [九幽萬鬼]
+    </h2>
+    <script>
+        var textWrapper = document.querySelector('.ml13');
+        // Split text into words
+        var words = textWrapper.textContent.trim().split(' ');
+
+        // Clear the existing content
+        textWrapper.innerHTML = '';
+
+        // Wrap each word and its letters in spans
+        words.forEach(function(word) {
+            var wordSpan = document.createElement('span');
+            wordSpan.classList.add('word');
+            wordSpan.innerHTML = word.replace(/\S/g, "<span class='letter'>$&</span>");
+            textWrapper.appendChild(wordSpan);
+            textWrapper.appendChild(document.createTextNode(' ')); // Add space between words
+        });
+
+        var animation = anime.timeline({ loop: true })
+            .add({
+                targets: '.ml13 .letter',
+                translateY: [20, 0],
+                translateZ: 0,
+                opacity: [0, 1],
+                filter: ['blur(5px)', 'blur(0px)'],
+                easing: "easeOutExpo",
+                duration: 1200,
+                delay: (el, i) => 300 + 20 * i,
+            })
+            .add({
+                targets: '.ml13 .letter',
+                translateY: [0, -20],
+                opacity: [1, 0],
+                filter: ['blur(0px)', 'blur(5px)'],
+                easing: "easeInExpo",
+                duration: 1000,
+                delay: (el, i) => 15 * i,
+                complete: function() {
+                    hidePreloader();
+                }
+            }, '-=700');
+
+
+        let themeStatus = JSON.parse(localStorage.getItem('REDEFINE-THEME-STATUS'))?.isDark;
+
+        // If the theme status is not found in local storage, check the preferred color scheme
+        if (themeStatus === undefined || themeStatus === null) {
+            if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                themeStatus = 'dark';
+            } else {
+                themeStatus = 'light';
+            }
+        }
+
+        // Now you can use the themeStatus variable in your code
+        if (themeStatus) {
+            document.documentElement.style.setProperty('--preloader-background-color', '#202124');
+            document.documentElement.style.setProperty('--preloader-text-color', '#fff');
+        } else {
+            document.documentElement.style.setProperty('--preloader-background-color', '#fff');
+            document.documentElement.style.setProperty('--preloader-text-color', '#000');
+        }
+
+        window.addEventListener('load', function () {
+            setTimeout(hidePreloader, 5000); // Call hidePreloader after 5000 milliseconds if not already called by animation
+        });
+
+        function hidePreloader() {
+            var preloader = document.querySelector('.preloader');
+            preloader.style.opacity = '0';
+            setTimeout(function () {
+                preloader.style.display = 'none';
+            }, 200);
+        }
+    </script>
+</div>
+
+<main class="page-container" id="swup">
+
+	
+
+	<div class="main-content-container flex flex-col justify-between min-h-dvh">
+		<div class="main-content-header">
+			<header class="navbar-container px-6 md:px-12">
+    <div class="navbar-content transition-navbar ">
+        <div class="left">
+            
+            <a class="logo-title" href="/">
+                
+                美齡鬼話連篇 [九幽萬鬼]
+                
+            </a>
+        </div>
+
+        <div class="right">
+            <!-- PC -->
+            <div class="desktop">
+                <ul class="navbar-list">
+                    
+                        
+                            
+
+                            <li class="navbar-item">
+                                <!-- Menu -->
+                                <a class=""
+                                   href="/"
+                                        >
+                                    <i class="fa-regular fa-house fa-fw"></i>
+                                    HOME
+                                    
+                                </a>
+
+                                <!-- Submenu -->
+                                
+                            </li>
+                    
+                        
+                            
+
+                            <li class="navbar-item">
+                                <!-- Menu -->
+                                <a class=""
+                                   href="/tags"
+                                        >
+                                    <i class="fa-solid fa-tags fa-fw"></i>
+                                    TAGS
+                                    
+                                </a>
+
+                                <!-- Submenu -->
+                                
+                            </li>
+                    
+                        
+                            
+
+                            <li class="navbar-item">
+                                <!-- Menu -->
+                                <a class=""
+                                   href="/categories"
+                                        >
+                                    <i class="fa-solid fa-folder fa-fw"></i>
+                                    CATEGORIES
+                                    
+                                </a>
+
+                                <!-- Submenu -->
+                                
+                            </li>
+                    
+                        
+                            
+
+                            <li class="navbar-item">
+                                <!-- Menu -->
+                                <a class="has-dropdown"
+                                   href="#"
+                                        onClick=&#34;return false;&#34;>
+                                    <i class="fa-regular fa-link fa-fw"></i>
+                                    LINKS
+                                    <i class="fa-solid fa-chevron-down fa-fw"></i>
+                                </a>
+
+                                <!-- Submenu -->
+                                
+                                    <ul class="sub-menu">
+                                        
+                                            <li>
+                                                <a target="_blank" rel="noopener" href="https://medium.com/@3106261118">
+                                                    MEDIUM
+                                                </a>
+                                            </li>
+                                        
+                                    </ul>
+                                
+                            </li>
+                    
+                    
+                        <li class="navbar-item search search-popup-trigger">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                        </li>
+                    
+                </ul>
+            </div>
+            <!-- Mobile -->
+            <div class="mobile">
+                
+                    <div class="icon-item search search-popup-trigger"><i class="fa-solid fa-magnifying-glass"></i>
+                    </div>
+                
+                <div class="icon-item navbar-bar">
+                    <div class="navbar-bar-middle"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile sheet -->
+    <div class="navbar-drawer h-dvh w-full absolute top-0 left-0 bg-background-color flex flex-col justify-between">
+        <ul class="drawer-navbar-list flex flex-col px-4 justify-center items-start">
+            
+                
+                    
+
+                    <li class="drawer-navbar-item text-base my-1.5 flex flex-col w-full">
+                        
+                        <a class="py-1.5 px-2 flex flex-row items-center justify-between gap-1 hover:!text-primary active:!text-primary text-2xl font-semibold group border-b border-border-color hover:border-primary w-full "
+                           href="/"
+                        >
+                            <span>
+                                HOME
+                            </span>
+                            
+                                <i class="fa-regular fa-house fa-sm fa-fw"></i>
+                            
+                        </a>
+                        
+
+                        
+                    </li>
+            
+                
+                    
+
+                    <li class="drawer-navbar-item text-base my-1.5 flex flex-col w-full">
+                        
+                        <a class="py-1.5 px-2 flex flex-row items-center justify-between gap-1 hover:!text-primary active:!text-primary text-2xl font-semibold group border-b border-border-color hover:border-primary w-full "
+                           href="/tags"
+                        >
+                            <span>
+                                TAGS
+                            </span>
+                            
+                                <i class="fa-solid fa-tags fa-sm fa-fw"></i>
+                            
+                        </a>
+                        
+
+                        
+                    </li>
+            
+                
+                    
+
+                    <li class="drawer-navbar-item text-base my-1.5 flex flex-col w-full">
+                        
+                        <a class="py-1.5 px-2 flex flex-row items-center justify-between gap-1 hover:!text-primary active:!text-primary text-2xl font-semibold group border-b border-border-color hover:border-primary w-full "
+                           href="/categories"
+                        >
+                            <span>
+                                CATEGORIES
+                            </span>
+                            
+                                <i class="fa-solid fa-folder fa-sm fa-fw"></i>
+                            
+                        </a>
+                        
+
+                        
+                    </li>
+            
+                
+                    
+
+                    <li class="drawer-navbar-item-sub text-base my-1.5 flex flex-col w-full">
+                        
+                        <div class="py-1.5 px-2 flex flex-row items-center justify-between gap-1 hover:!text-primary active:!text-primary cursor-pointer text-2xl font-semibold group border-b border-border-color hover:border-primary w-full "
+                             navbar-data-toggle="submenu-Links"
+                        >
+                            <span>
+                                LINKS
+                            </span>
+                            
+                                <i class="fa-solid fa-chevron-right fa-sm fa-fw transition-all"></i>
+                            
+                        </div>
+                        
+
+                        
+                            <div class="flex-col items-start px-2 py-2 hidden" data-target="submenu-Links">
+                                
+                                    <div class="drawer-navbar-item text-base flex flex-col justify-center items-start hover:underline active:underline hover:underline-offset-1 rounded-3xl">
+                                        <a class=" text-third-text-color text-xl"
+                                           target="_blank" rel="noopener" href="https://medium.com/@3106261118">MEDIUM</a>
+                                    </div>
+                                
+                            </div>
+                        
+                    </li>
+            
+
+            
+            
+                
+                    
+                    
+            
+        </ul>
+
+        <div class="statistics flex justify-around my-2.5">
+    <a class="item tag-count-item flex flex-col justify-center items-center w-20" href="/tags">
+        <div class="number text-2xl sm:text-xl text-second-text-color font-semibold">46</div>
+        <div class="label text-third-text-color text-sm">Tags</div>
+    </a>
+    <a class="item tag-count-item flex flex-col justify-center items-center w-20" href="/categories">
+        <div class="number text-2xl sm:text-xl text-second-text-color font-semibold">11</div>
+        <div class="label text-third-text-color text-sm">Categories</div>
+    </a>
+    <a class="item tag-count-item flex flex-col justify-center items-center w-20" href="/archives">
+        <div class="number text-2xl sm:text-xl text-second-text-color font-semibold">48</div>
+        <div class="label text-third-text-color text-sm">Posts</div>
+    </a>
+</div>
+    </div>
+
+    <div class="window-mask"></div>
+
+</header>
+
+
+		</div>
+
+		<div class="main-content-body transition-fade-up">
+			
+
+			<div class="main-content">
+				<div class="post-page-container flex relative justify-between box-border w-full h-full">
+	<div class="article-content-container">
+
+		<div class="article-title relative w-full">
+			
+			
+			
+			<img src="/images/20261216_sillywalk_04.jpg" alt=" 環保蛙鏡、泳池漫步、愚蠢步伐、英國期刊 " class="w-full h-60 sm:h-72 md:h-80 object-cover rounded-t-large dark:brightness-75" />
+			
+			<div class="w-full flex items-center absolute bottom-0 justify-start">
+				<h1 class="article-title-cover text-center mx-6 my-6 text-second-text-color bg-background-color-transparent px-4 py-3 text-3xl sm:text-4xl md:text-5xl font-semibold backdrop-blur-lg rounded-xl border border-border-color "> 環保蛙鏡、泳池漫步、愚蠢步伐、英國期刊 </h1>
+			</div>
+			
+		</div>
+
+		
+		<div class="article-header flex flex-row gap-2 items-center px-2 sm:px-6 md:px-8">
+			<div class="avatar w-[46px] h-[46px] shrink-0 rounded-medium border border-border-color p-px">
+				<img src="/images/YT_logo.png">
+			</div>
+			<div class="info flex flex-col justify-between">
+				<div class="author flex items-center">
+					<span class="name text-default-text-color text-lg font-semibold">ThomasL@KH AKA 美齡</span>
+					
+					<span class="author-label ml-1.5 text-xs px-2 py-0.5 rounded-small text-third-text-color border border-shadow-color-1">Lv4</span>
+					
+				</div>
+				<div class="meta-info">
+					<div class="article-meta-info">
+    <span class="article-date article-meta-item">
+        <i class="fa-regular fa-pen-fancy"></i>&nbsp;
+        <span class="desktop">2026-12-16 13:50:29</span>
+        <span class="mobile">2026-12-16 13:50:29</span>
+        <span class="hover-info">Created</span>
+    </span>
+    
+        <span class="article-date article-meta-item">
+            <i class="fa-regular fa-wrench"></i>&nbsp;
+            <span class="desktop">2026-12-20 21:36:42</span>
+            <span class="mobile">2026-12-20 21:36:42</span>
+            <span class="hover-info">Updated</span>
+        </span>
+    
+
+    
+        <span class="article-categories article-meta-item">
+            <i class="fa-regular fa-folders"></i>&nbsp;
+            <ul>
+                
+                
+                    
+                        
+                        <li>
+                            <a href="/categories/Life-%E7%94%9F%E6%B4%BB/">Life 生活 </a>&nbsp;
+                        </li>
+                    
+                    
+                
+            </ul>
+        </span>
+    
+    
+        <span class="article-tags article-meta-item">
+            <i class="fa-regular fa-tags"></i>&nbsp;
+            <ul>
+                
+                    <li>
+                        <a href="/tags/%E6%97%A5%E5%B8%B8/">日常</a>&nbsp;
+                    </li>
+                
+                    <li>
+                        | <a href="/tags/Monty-Python/">Monty Python</a>&nbsp;
+                    </li>
+                
+                    <li>
+                        | <a href="/tags/British-Humour/">British Humour</a>&nbsp;
+                    </li>
+                
+                    <li>
+                        | <a href="/tags/%E8%8B%B1%E5%9C%8B%E7%A0%94%E7%A9%B6/">英國研究</a>&nbsp;
+                    </li>
+                
+            </ul>
+        </span>
+    
+
+    
+    
+        <span class="article-wordcount article-meta-item">
+            <i class="fa-regular fa-typewriter"></i>&nbsp;<span>2.8k Words</span>
+        </span>
+    
+    
+        <span class="article-min2read article-meta-item">
+            <i class="fa-regular fa-clock"></i>&nbsp;<span>10 Mins</span>
+        </span>
+    
+    
+        <span class="article-pv article-meta-item">
+            <i class="fa-regular fa-eye"></i>&nbsp;<span id="busuanzi_value_page_pv"></span>
+        </span>
+    
+</div>
+
+				</div>
+			</div>
+		</div>
+		
+
+		
+
+
+		<div class="article-content markdown-body px-2 sm:px-6 md:px-8 pb-8">
+			<h2 id="環保蛙鏡慘案"><a href="#環保蛙鏡慘案" class="headerlink" title="環保蛙鏡慘案"></a>環保蛙鏡慘案</h2><p><img  
+                     lazyload
+                     src="/images/loading.svg"
+                     data-src="../images/20261216_sillywalk_01.JPEG"
+                     
+     alt=" 蛙鏡照片 "
+     style="float:left; width:40%; max-width:240px; height:auto; margin:0 1.2em 0.8em 0;"
+                ></p>
+<p>話說 2026 年直到 12 月中了都還感受不太得到冬天的氣息。天氣熱到我甚至想要去游泳了。於是說時遲那時快，我就從家裡翻出塵封已久的泳褲、泳帽和蛙鏡決定去游泳。不得不說南台灣的冬天就是這麼溫暖炎熱，除了寒流四季如夏可不是開玩笑的。游泳池有不少人，除了長泳道有那種看起來就是每天報到的無情游泳長輩，練習區也有不少在那邊泡水聊天散步的。最重要的是有好多家長帶小孩去放電——去溜滑梯玩滑水順便大笑尖叫 🤪</p>
+<p>我想說我也好久沒游泳了，上次到游泳池的時候還是上次呢。到泳池邊下水的時候正打算把蛙鏡也戴上，結果那個蛙鏡就這樣從中裂開了。看來肯定是環保材質的鍋。</p>
+<p><em><strong>所以說那個環保材質的蛙鏡根本不環保嘛！</strong></em></p>
+<div style="clear:both;"></div>
+
+<h2 id="泳池運動替代方案"><a href="#泳池運動替代方案" class="headerlink" title="泳池運動替代方案"></a>泳池運動替代方案</h2><p>既然蛙鏡不能用了，只好嘗試看看不用蛙鏡游泳了。不出我所料，即使在接觸到水面的時候盡量閉上眼睛，這樣游了一下還是感覺不大舒服。人類的眼睛真是太脆弱了，我甚至沒要求我的眼睛會發出雷射光之類的，只要求它防水也不行嗎 😵‍💫 。</p>
+<h3 id="水中散步，太空漫步"><a href="#水中散步，太空漫步" class="headerlink" title="水中散步，太空漫步"></a>水中散步，太空漫步</h3><p>曾經聽說過一個說法：在水中散步的運動效果比一般的散步好，因為在水中活動時還要克服水的阻力和水壓，因此在水裡 <strong>太空漫步</strong> 的效果雖然比不上游泳，但是也比在陸地上散步強上不少。</p>
+<p>看來這就是一個實踐的好機會，筆者迫不及待地找到一個人煙稀少的角落下水，準備開始今天的 <strong>水中太空漫步之旅</strong>！</p>
+<blockquote>
+<ul>
+<li><p>關於水中散步的說法行之有年，但是實際要做的話請評估個人身體狀況！</p>
+</li>
+<li><p>筆者在實際去游泳池運動之前已經先問過醫師和復健科，確定可以下水簡單散步、踢水、身體允許的狀況下稍微游泳。</p>
+</li>
+<li><p>做什麼運動都請記得量力而為！</p>
+</li>
+<li><p>筆者之所以可以在游泳池散步是因為確定自己抽筋了應該不會淹死，最深的地方只要踮腳尖站起來就好了。 😉</p>
+</li>
+</ul>
+</blockquote>
+<p><del>即使這麼普通的日常運動相關文章都能寫個免責聲明，這就是專業混字數寫手該有的表現嗎？</del></p>
+<h3 id="水中蠢步"><a href="#水中蠢步" class="headerlink" title="水中蠢步"></a>水中蠢步</h3><p>在水中散步了一陣子，不禁會開始無聊，在數次偷瞄泳池邊牆上的時鐘發現時間過得特別慢之後，筆者決定給自己的水中運動添加一些樂趣。</p>
+<p><img  
+                     lazyload
+                     src="/images/loading.svg"
+                     data-src="../images/20261216_sillywalk_04.gif"
+                     
+     alt="Silly walk"
+     style="float:left; width:40%; max-width:240px; height:auto; margin:0 1.2em 0.8em 0;"
+                ></p>
+<p>畢竟俗話說得好——</p>
+<blockquote>
+<p>Just a spoonful of sugar helps the medicine go down!</p>
+<p>– Mary Poppins (1964)</p>
+</blockquote>
+<p>只要加上一杓糖，就能讓原本略顯枯燥的運動變得更加歡樂！</p>
+<p>既然在水中漫步會無聊，就加上平常散步時不敢做的 Silly walk 吧！</p>
+<div style="clear:both;"></div>
+
+<p>Silly walk 源自 1970 年代非常有名的經典英國喜劇 Monty Python’s Flying Circus 蒙提派森的飛行馬戲團第二季第一集， The Ministry of Silly Walks 橋段，劇中有一個政府部門非常嚴肅地（？）處理人們使用愚蠢步伐行走相關的事務，部門中的工作人員也都要用愚蠢步伐走路。</p>
+<p>平常在陸地上怕學這個走一走跌倒，在水中就沒問題了，可以放心活蹦亂跳 😆 ！</p>
+<p>還可以增加運動量，避免在水裡繞圈圈走路無聊。</p>
+<h2 id="本文到此為止了……嗎？"><a href="#本文到此為止了……嗎？" class="headerlink" title="本文到此為止了……嗎？"></a>本文到此為止了……嗎？</h2><p><img  
+                     lazyload
+                     src="/images/loading.svg"
+                     data-src="/../images/20261216_sillywalk_04.jpg"
+                      alt="alt text"
+                ></p>
+<blockquote>
+<p><em><strong>And now for something completely different.</strong></em></p>
+</blockquote>
+<h2 id="神奇的期刊論文"><a href="#神奇的期刊論文" class="headerlink" title="神奇的期刊論文"></a>神奇的期刊論文</h2><p>筆者為了幫這篇 <del>一本正經荒謬瞎掰</del> 的文章找 Silly walk 的插圖，不小心在網路上衝浪衝太久——結果找到的不只是 silly walk 插圖，還找到了神奇的文章報導。</p>
+<blockquote>
+<p><a class="link"   target="_blank" rel="noopener" href="https://www.insidehook.com/culture/ministry-silly-walks-fitness-benefits" >A Classic Monty Python Sketch Could Offer Actual Fitness Benefits<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a></p>
+<ul>
+<li><p>Could the solution to exercising in 2023 be found in a comedy sketch from 1970? If a study recently published in The BMJ, a journal published by the British Medical Association, is any indication, the answer might just be “ Yes.”</p>
+</li>
+<li><p>1970 年的喜劇小品中能否找到 2023 年的運動解方？如果以英國醫學協會出版的期刊 &lt;&lt; The BMJ &gt;&gt; 最近刊出的一項研究做為參考，答案也許還真是肯定的。</p>
+</li>
+</ul>
+</blockquote>
+<p>這篇文章中引用的研究如下：</p>
+<blockquote>
+<p><a class="link"   target="_blank" rel="noopener" href="https://www.bmj.com/content/379/bmj-2022-072833" >Quantifying the benefits of inefficient walking: Monty Python inspired laboratory based experimental study<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a></p>
+<ul>
+<li><em>量化低效率步行的益處：受蒙提派森啟發的實驗室研究</em></li>
+</ul>
+</blockquote>
+<p><strong>等等，為什麼這玩意會有人研究啊？看起來還是那種莫名其妙的英國研究？</strong></p>
+<h3 id="BMJ-何許刊也？"><a href="#BMJ-何許刊也？" class="headerlink" title="BMJ 何許刊也？"></a>BMJ 何許刊也？</h3><p>因為看到這個研究讓我太震驚了，因此我決定去查一下這份期刊到底是做什麼的。</p>
+<p>以下引述自繁體中文維基百科：</p>
+<blockquote>
+<p><a class="link"   target="_blank" rel="noopener" href="https://zh.wikipedia.org/zh-tw/%E8%8B%B1%E5%9C%8B%E9%86%AB%E5%AD%B8%E6%9C%9F%E5%88%8A" > 維基百科：英國醫學期刊 <i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a></p>
+<ul>
+<li>英國醫學期刊， The BMJ, British Medical Journal ，簡稱 BMJ，是一份同行評審性質的綜合醫學期刊，也是最古老的醫學期刊之一，由英國醫學協會所屬的 BMJ 出版集團公司所發行。</li>
+</ul>
+</blockquote>
+<p>看起來似乎是蠻有水準的期刊？</p>
+<p>那麼發行的 British Medical Association 英國醫學會（ BMA ）又是什麼樣的機構呢？</p>
+<blockquote>
+<p><a class="link"   target="_blank" rel="noopener" href="https://zh.wikipedia.org/zh-tw/%E8%8B%B1%E5%9C%8B%E9%86%AB%E5%AD%B8%E6%9C%83" > 維基百科：英國醫學會 <i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a></p>
+<ul>
+<li>英國醫學會（英語： British Medical Association，縮寫作 BMA）創立於 1832 年，是英國一個代表醫生的專業團體和註冊工會。英國醫學會並不負責規管醫生，也不負責向醫生授予認可資格，有關職責概由醫學總會負責。</li>
+</ul>
+</blockquote>
+<p>值得一提的是這個協會更傾向於 <strong>工會</strong> 性質，網路一查，近期英國醫師罷工相關的新聞都和 BMA 有關，看來英國的醫界待遇不甚理想，只是英國醫生有工會，有勇氣組織罷工。</p>
+<h3 id="英國研究指出"><a href="#英國研究指出" class="headerlink" title="英國研究指出"></a>英國研究指出</h3><p>講了這麼多，只要看到是 <strong>英國研究</strong> 或是 <strong>英國期刊</strong> 是不是就會預設這個研究大概是什麼廢話文學或是荒謬的東西？</p>
+<p>畢竟我們看多了各種稀奇古怪的英國研究，彷彿無論什麼胡說八道的謬論只要套上一句「英國研究」就可以煞有介事的拿來發表。</p>
+<p>但是這次我還真的錯了，刻板印象要不得啊！</p>
+<p>明明研究的主題是來自英國喜劇 Monty Python’s Flying Circus 著名短劇橋段，整個研究也充滿一種英式幽默的荒謬味，但是這份研究可是貨真價實的美國研究！</p>
+<p>當然並不是說美國研究就一定比較不荒謬了（不然也不會產生這篇文章了），只是要再次強調：世間的荒謬不分國界，不要再用刻板印象看待英國研究了 🤣 。</p>
+<h3 id="美國研究，英國發表"><a href="#美國研究，英國發表" class="headerlink" title="美國研究，英國發表"></a>美國研究，英國發表</h3><p>以下列出的就是這項研究的三位作者，都在美國公立大學任教，而且都在運動生理學相關領域有所建樹。</p>
+<p><img  
+                     lazyload
+                     src="/images/loading.svg"
+                     data-src="../images/20261216_sillywalk_05.jpg"
+                     
+     alt="Silly walk"
+     style="float:left; width:40%; max-width:240px; height:auto; margin:0 1.2em 0.8em 0;"
+                ></p>
+<blockquote>
+<p>Glenn Gaesser</p>
+</blockquote>
+<p>亞利桑那州立大學（ Arizona State University ）健康解決方案學院（ College of Health Solutions ）運動生理學教授。</p>
+<p>值得一提的是，根據專訪，這位 Gaesser 教授早在 1970 年代就讀加州大學柏克萊分校時期就已經是蒙提派森的粉絲啦。</p>
+<p>BMJ 每年的聖誕特刊就是他的目標——題材可以出乎意料，科學研究必須認真。</p>
+<p>這就是為什麼在 2021 年時他決定搞這項愚蠢步伐研究，<strong>看來 silly walks 深入人心 50 年啊！</strong></p>
+<div style="clear:both;"></div>
+
+<p><img  
+                     lazyload
+                     src="/images/loading.svg"
+                     data-src="../images/20261216_sillywalk_06.jpg"
+                     
+     alt="Silly walk"
+     style="float:left; width:40%; max-width:240px; height:auto; margin:0 1.2em 0.8em 0;"
+                ></p>
+<blockquote>
+<p>David C. Poole</p>
+</blockquote>
+<p>堪薩斯州立大學（ Kansas State University ）傑出大學教授（ University Distinguished Professor ）</p>
+<p>研究領域包括肺部氣體交換與骨骼肌肉的結構與功能關係。已經發表了超過 350 篇同儕審查論文與評論。</p>
+<p>他的研究探討氧氣從肺部輸送到粒線體的過程及其限制，有助於理解健康人體的生理功能，以及與肺氣腫、糖尿病、慢性心臟衰竭、甚至可能與癌症相關的病理生理機制。</p>
+<div style="clear:both;"></div>
+
+<p><img  
+                     lazyload
+                     src="/images/loading.svg"
+                     data-src="../images/20261216_sillywalk_07.jpg"
+                     
+     alt="Silly walk"
+     style="float:left; width:40%; max-width:240px; height:auto; margin:0 1.2em 0.8em 0;"
+                ></p>
+<blockquote>
+<p>Siddhartha Angadi</p>
+</blockquote>
+<p>維吉尼亞大學（ University of Virginia ）教育與人類發展學院運動學系副教授（ Associate Professor ）</p>
+<p>專業背景為心血管運動生理學。</p>
+<div style="clear:both;"></div>
+
+<p><strong>看來這項研究是貨真價實的美國研究，英國發表啊！</strong></p>
+<h3 id="Silly-Walks-的功效"><a href="#Silly-Walks-的功效" class="headerlink" title="Silly Walks 的功效"></a>Silly Walks 的功效</h3><p>研究找來 13 名健康成人測試兩種 Silly Walk，結果只有 Mr. Teabag 那種高抬腿式走法，能量消耗達到一般步行的約 2.5 倍。</p>
+<p>研究團隊甚至估算，每天累積走約 11 分鐘，就可能達到每週 75 分鐘的高強度運動量。</p>
+<p>當然，這只是小規模實驗室研究，還不能當成正式的健身處方，但至少證明了一件事：</p>
+<blockquote>
+<p>走路不一定要有效率，有時候愚蠢一點反而更耗能。</p>
+</blockquote>
+<p>但是話說回來， Gaesser 教授在專訪中表示：</p>
+<blockquote>
+<p>Not that Gaesser expects the benefits of silly walking to outweigh the embarrassment factor.</p>
+<ul>
+<li>他倒也不覺得這種愚蠢步伐帶來的好處大到 <strong>值得人用這樣丟人現眼的方式走路</strong> 🤣 。</li>
+</ul>
+</blockquote>
+<h3 id="遺珠之憾"><a href="#遺珠之憾" class="headerlink" title="遺珠之憾"></a>遺珠之憾</h3><p>很可惜的是，該篇論文並沒有研究在水中採取 Silly walk 姿態行走時是否會有額外的功效。</p>
+<p>不過這種趣味性質的研究應該也不容易爭取到更多的研究經費，水中蠢步到底能不能達到更好的運動效果呢？只能期待哪位蒙提派森的飛行馬戲團愛好者繼續這樣的研究了。</p>
+<p>不過這樣的研究能夠通過英國期刊，某方面來說表示這是很有潛力的研究。</p>
+<p><em>至少英國期刊的編輯有可能會喜歡。</em></p>
+<h2 id="結論"><a href="#結論" class="headerlink" title="結論"></a>結論</h2><p>無論水中蠢步是不是有額外功效，至少這個全新的復古運動方式（出處是 1970 年的喜劇，但是又很久沒出現了，算得上是又新又復古吧）能夠在運動的時候提供一點額外的樂趣。</p>
+<p>就讓我們再唱一次那句經典歌詞吧：</p>
+<blockquote>
+<p>Just a spoonful of sugar helps the medicine go down,</p>
+<p>in a most delightful way!</p>
+</blockquote>
+<p>一起在日常運動中加點樂趣 <del><em>或者是愚蠢</em></del>！</p>
+<h3 id="Reference"><a href="#Reference" class="headerlink" title="Reference"></a>Reference</h3><ol>
+<li><a class="link"   target="_blank" rel="noopener" href="https://www.businessweekly.com.tw/style/blog/3011843" > 商周：走路也能走成高強度訓練，燃脂又降罹癌風險！不用走 1 萬步，通勤也適用 <i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a></li>
+<li><a class="link"   target="_blank" rel="noopener" href="https://en.wikipedia.org/wiki/The_Ministry_of_Silly_Walks" > 維基百科： The Ministry of Silly Walks<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a></li>
+<li><a class="link"   target="_blank" rel="noopener" href="https://www.insidehook.com/culture/ministry-silly-walks-fitness-benefits" >A Classic Monty Python Sketch Could Offer Actual Fitness Benefits<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a></li>
+<li><a class="link"   target="_blank" rel="noopener" href="https://www.bmj.com/content/379/bmj-2022-072833" >Quantifying the benefits of inefficient walking: Monty Python inspired laboratory based experimental study<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a></li>
+<li><a class="link"   target="_blank" rel="noopener" href="https://news.asu.edu/20221228-discoveries-how-ministry-silly-walks-can-be-part-your-new-years-resolutions" >How the ‘Ministry of Silly Walks’ can be part of your New Year’s resolutions<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a></li>
+<li><a class="link"   target="_blank" rel="noopener" href="https://zh.wikipedia.org/zh-tw/%E8%8B%B1%E5%9C%8B%E9%86%AB%E5%AD%B8%E6%9C%9F%E5%88%8A" > 維基百科：英國醫學期刊 <i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a></li>
+<li><a class="link"   target="_blank" rel="noopener" href="https://zh.wikipedia.org/zh-tw/%E8%8B%B1%E5%9C%8B%E9%86%AB%E5%AD%B8%E6%9C%83" > 維基百科：英國醫學會 <i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a></li>
+<li><a class="link"   target="_blank" rel="noopener" href="https://search.asu.edu/profile/1263739" >Glenn Gaesser, Professor, College of Health Solutions, Arizona State University<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a></li>
+<li><a class="link"   target="_blank" rel="noopener" href="https://www.vet.k-state.edu/academics/anatomy-physiology/faculty-staff/faculty/poole/" >David C. Poole, University Distinguished Professor of Kinesiology and Physiology, Kansas State University<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a></li>
+<li><a class="link"   target="_blank" rel="noopener" href="https://education.virginia.edu/about/directory/siddhartha-angadi" >Siddhartha Angadi, Associate Professor, University of Virginia<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a></li>
+</ol>
+
+		</div>
+
+		
+		<div class="post-copyright-info w-full my-8 px-2 sm:px-6 md:px-8">
+			<div class="article-copyright-info-container">
+    <ul>
+        <li><strong>Title:</strong>  環保蛙鏡、泳池漫步、愚蠢步伐、英國期刊 </li>
+        <li><strong>Author:</strong> ThomasL@KH AKA 美齡</li>
+        <li><strong>Created at
+                :</strong> 2026-12-16 13:50:29</li>
+        
+            <li>
+                <strong>Updated at
+                    :</strong> 2026-12-20 21:36:42
+            </li>
+        
+        <li>
+            <strong>Link:</strong> https://thomaslatkh.github.io/2026/12/16/20261216SillyWalks/
+        </li>
+        <li>
+            <strong>
+                License:
+            </strong>
+            
+
+            
+                This work is licensed under <a class="license" target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-sa/4.0">CC BY-NC-SA 4.0</a>.
+            
+        </li>
+    </ul>
+</div>
+
+		</div>
+		
+
+		
+		<ul class="post-tags-box text-lg mt-1.5 flex-wrap justify-center flex md:hidden">
+			
+			<li class="tag-item mx-0.5">
+				<a href="/tags/%E6%97%A5%E5%B8%B8/">#日常</a>&nbsp;
+			</li>
+			
+			<li class="tag-item mx-0.5">
+				<a href="/tags/Monty-Python/">#Monty Python</a>&nbsp;
+			</li>
+			
+			<li class="tag-item mx-0.5">
+				<a href="/tags/British-Humour/">#British Humour</a>&nbsp;
+			</li>
+			
+			<li class="tag-item mx-0.5">
+				<a href="/tags/%E8%8B%B1%E5%9C%8B%E7%A0%94%E7%A9%B6/">#英國研究</a>&nbsp;
+			</li>
+			
+		</ul>
+		
+
+		
+
+		
+		<div class="article-nav my-8 flex justify-between items-center px-2 sm:px-6 md:px-8">
+			
+			
+			<div class="article-next border-border-color shadow-redefine-flat shadow-shadow-color-2 rounded-medium px-4 py-2 hover:shadow-redefine-flat-hover hover:shadow-shadow-color-2">
+				<a class="next" rel="next" href="/2026/12/13/20261213GatheringinTainan/">
+					<span class="title flex justify-center items-center">
+						<span class="post-nav-title-item truncate max-w-48"> 台南美食記事 </span>
+						<span class="post-nav-item">Next posts</span>
+					</span>
+					<span class="right arrow-icon flex justify-center items-center">
+						<i class="fa-solid fa-chevron-right"></i>
+					</span>
+				</a>
+			</div>
+			
+		</div>
+		
+
+
+		
+		<div class="comment-container px-2 sm:px-6 md:px-8 pb-8">
+			<div class="comments-container mt-10 w-full ">
+    <div id="comment-anchor" class="w-full h-2.5"></div>
+    <div class="comment-area-title w-full my-1.5 md:my-2.5 text-xl md:text-3xl font-bold">
+        Comments
+    </div>
+    
+
+        
+            
+    <div id="waline"></div>
+    <script type="module" data-swup-reload-script>
+      import { init } from '/js/libs/waline.js';
+
+      (function() {
+        const startPath = location.pathname;
+        const startTime = Date.now();
+        const retryDelay = 200;
+        const retryLimit = 5000;
+
+        const runWaline = () => {
+          if (location.pathname !== startPath) {
+            return;
+          }
+
+          const container = document.getElementById('waline');
+          if (!container) {
+            if (Date.now() - startTime < retryLimit) {
+              setTimeout(runWaline, retryDelay);
+            }
+            return;
+          }
+
+          if (window.redefineWalineInstance?.destroy) {
+            window.redefineWalineInstance.destroy();
+          }
+
+          container.innerHTML = '';
+          window.redefineWalineInstance = init({
+            el: '#waline',
+            serverURL: 'https://example.example.com',
+            path: location.pathname,
+            dark: 'body[class~="dark-mode"]',
+            reaction: false,
+            requiredMeta: ['nick', 'mail'],
+            emoji: [],
+                      lang: 'zh-CN',
+          recaptchaV3Key: 'wasd',
+          });
+        };
+
+        runWaline();
+      })();
+    </script>
+
+
+
+        
+    
+</div>
+
+		</div>
+		
+	</div>
+
+	
+	<div class="toc-content-container">
+		<div class="post-toc-wrap">
+	<div class="post-toc">
+		<div class="toc-title">On this page</div>
+		<div class="page-title"> 環保蛙鏡、泳池漫步、愚蠢步伐、英國期刊 </div>
+		<ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%92%B0%E4%BF%9D%E8%9B%99%E9%8F%A1%E6%85%98%E6%A1%88"><span class="nav-text">環保蛙鏡慘案</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%B3%B3%E6%B1%A0%E9%81%8B%E5%8B%95%E6%9B%BF%E4%BB%A3%E6%96%B9%E6%A1%88"><span class="nav-text">泳池運動替代方案</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%B0%B4%E4%B8%AD%E6%95%A3%E6%AD%A5%EF%BC%8C%E5%A4%AA%E7%A9%BA%E6%BC%AB%E6%AD%A5"><span class="nav-text">水中散步，太空漫步</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%B0%B4%E4%B8%AD%E8%A0%A2%E6%AD%A5"><span class="nav-text">水中蠢步</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%9C%AC%E6%96%87%E5%88%B0%E6%AD%A4%E7%82%BA%E6%AD%A2%E4%BA%86%E2%80%A6%E2%80%A6%E5%97%8E%EF%BC%9F"><span class="nav-text">本文到此為止了……嗎？</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%A5%9E%E5%A5%87%E7%9A%84%E6%9C%9F%E5%88%8A%E8%AB%96%E6%96%87"><span class="nav-text">神奇的期刊論文</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#BMJ-%E4%BD%95%E8%A8%B1%E5%88%8A%E4%B9%9F%EF%BC%9F"><span class="nav-text">BMJ 何許刊也？</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%8B%B1%E5%9C%8B%E7%A0%94%E7%A9%B6%E6%8C%87%E5%87%BA"><span class="nav-text">英國研究指出</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%BE%8E%E5%9C%8B%E7%A0%94%E7%A9%B6%EF%BC%8C%E8%8B%B1%E5%9C%8B%E7%99%BC%E8%A1%A8"><span class="nav-text">美國研究，英國發表</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Silly-Walks-%E7%9A%84%E5%8A%9F%E6%95%88"><span class="nav-text">Silly Walks 的功效</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%81%BA%E7%8F%A0%E4%B9%8B%E6%86%BE"><span class="nav-text">遺珠之憾</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%B5%90%E8%AB%96"><span class="nav-text">結論</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#Reference"><span class="nav-text">Reference</span></a></li></ol></li></ol>
+
+	</div>
+</div>
+	</div>
+	
+</div>
+
+			</div>
+
+			
+		</div>
+
+		<div class="main-content-footer">
+			<footer class="footer mt-5 py-5 h-auto text-base text-third-text-color relative border-t-2 border-t-border-color">
+    <div class="info-container py-3 text-center">
+        
+        <div class="text-center">
+            &copy;
+            
+              <span>2023</span>
+              -
+            
+            2026&nbsp;&nbsp;<i class="fa-solid fa-heart fa-beat" style="--fa-animation-duration: 0.5s; color: #f54545"></i>&nbsp;&nbsp;<a href="/">ThomasL@KH AKA 美齡</a>
+            
+                
+                <p class="post-count space-x-0.5">
+                    <span>
+                        48 posts in total
+                    </span>
+                    
+                        <span>
+                            57.5k words in total
+                        </span>
+                    
+                </p>
+            
+        </div>
+        
+            <script data-swup-reload-script src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+            <div class="relative text-center lg:absolute lg:right-[20px] lg:top-1/2 lg:-translate-y-1/2 lg:text-right">
+                
+                    <span id="busuanzi_container_site_uv" class="lg:!block">
+                        <span class="text-sm">VISITOR COUNT</span>
+                        <span id="busuanzi_value_site_uv"></span>
+                    </span>
+                
+                
+                    <span id="busuanzi_container_site_pv" class="lg:!block">
+                        <span class="text-sm">TOTAL PAGE VIEWS</span>
+                        <span id="busuanzi_value_site_pv"></span>
+                    </span>
+                
+            </div>
+        
+        <div class="relative text-center lg:absolute lg:left-[20px] lg:top-1/2 lg:-translate-y-1/2 lg:text-left">
+            <span class="lg:block text-sm">POWERED BY <?xml version="1.0" encoding="utf-8"?><!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd"><svg class="relative top-[2px] inline-block align-baseline" version="1.1" id="圖層_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" width="1rem" height="1rem" viewBox="0 0 512 512" enable-background="new 0 0 512 512" xml:space="preserve"><path fill="#0E83CD" d="M256.4,25.8l-200,115.5L56,371.5l199.6,114.7l200-115.5l0.4-230.2L256.4,25.8z M349,354.6l-18.4,10.7l-18.6-11V275H200v79.6l-18.4,10.7l-18.6-11v-197l18.5-10.6l18.5,10.8V237h112v-79.6l18.5-10.6l18.5,10.8V354.6z"/></svg><a target="_blank" class="text-base" href="https://hexo.io">Hexo</a></span>
+            <span class="text-sm lg:block">THEME&nbsp;<a class="text-base" target="_blank" href="https://github.com/EvanNotFound/hexo-theme-redefine">Redefine v2.9.0</a></span>
+        </div>
+        
+        
+            <div>
+                Blog up for <span class="odometer" id="runtime_days" ></span> days <span class="odometer" id="runtime_hours"></span> hrs <span class="odometer" id="runtime_minutes"></span> Min <span class="odometer" id="runtime_seconds"></span> Sec
+            </div>
+        
+        
+            <script data-swup-reload-script>
+                try {
+                    function odometer_init() {
+                    const elements = document.querySelectorAll('.odometer');
+                    elements.forEach(el => {
+                        new Odometer({
+                            el,
+                            format: '( ddd).dd',
+                            duration: 200
+                        });
+                    });
+                    }
+                    odometer_init();
+                } catch (error) {}
+            </script>
+        
+        
+        
+    </div>  
+</footer>
+		</div>
+	</div>
+
+	
+	<div class="post-tools">
+		<div class="post-tools-container">
+	<ul class="article-tools-list">
+		<!-- TOC aside toggle -->
+		
+		<li class="right-bottom-tools page-aside-toggle">
+			<i class="fa-regular fa-outdent"></i>
+		</li>
+		
+
+		<!-- go comment -->
+		
+		<li class="go-comment">
+			<i class="fa-regular fa-comments"></i>
+		</li>
+		
+	</ul>
+</div>
+	</div>
+	
+
+	<div class="right-side-tools-container">
+		<div class="side-tools-container">
+	<ul class="hidden-tools-list">
+		<li class="right-bottom-tools tool-font-adjust-plus flex justify-center items-center">
+			<i class="fa-regular fa-magnifying-glass-plus"></i>
+		</li>
+
+		<li class="right-bottom-tools tool-font-adjust-minus flex justify-center items-center">
+			<i class="fa-regular fa-magnifying-glass-minus"></i>
+		</li>
+
+		<li class="right-bottom-tools tool-dark-light-toggle flex justify-center items-center">
+			<i class="fa-regular fa-moon"></i>
+		</li>
+
+		<!-- rss -->
+		
+
+		
+
+		<li class="right-bottom-tools tool-scroll-to-bottom flex justify-center items-center">
+			<i class="fa-regular fa-arrow-down"></i>
+		</li>
+	</ul>
+
+	<ul class="visible-tools-list">
+		<li class="right-bottom-tools toggle-tools-list flex justify-center items-center">
+			<i class="fa-regular fa-cog fa-spin"></i>
+		</li>
+		
+		<li class="right-bottom-tools tool-scroll-to-top flex justify-center items-center">
+			<i class="arrow-up fas fa-arrow-up"></i>
+			<span class="percent"></span>
+		</li>
+		
+		
+	</ul>
+</div>
+	</div>
+
+	<div class="image-viewer-container" role="dialog" aria-modal="true" aria-label="Image viewer">
+	<button class="image-viewer-close" type="button" aria-label="Close">
+		<i class="fa-solid fa-xmark"></i>
+	</button>
+	<button class="image-viewer-prev" type="button" aria-label="Prev">
+		<i class="fa-solid fa-chevron-left"></i>
+	</button>
+	<div class="image-viewer-frame">
+		<img src="" alt="">
+	</div>
+	<div class="image-viewer-exif-panel hidden absolute left-1/2 bottom-20 -translate-x-1/2 w-[min(92vw,420px)] max-h-[60vh] overflow-hidden rounded-2xl bg-background-color-transparent-80 p-4 text-left shadow-redefine-flat backdrop-blur-md" role="dialog" aria-label="EXIF" aria-hidden="true">
+		<div class="flex items-center justify-between mb-3">
+			<span class="text-sm font-semibold text-first-text-color">EXIF</span>
+			<button class="image-viewer-exif-close flex h-8 w-8 items-center justify-center rounded-full bg-background-color-transparent-80 text-first-text-color transition hover:bg-background-color-transparent-40" type="button" aria-label="Close">
+				<i class="fa-solid fa-xmark text-[0.65rem]"></i>
+			</button>
+		</div>
+		<div class="image-viewer-exif-cards grid grid-cols-1 sm:grid-cols-2 gap-3 max-h-[50vh] overflow-y-auto pr-1 scrollbar-hide"></div>
+		<template class="image-viewer-exif-card-template">
+			<div class="rounded-lg bg-background-color-transparent-40 px-3 py-2">
+				<div class="image-viewer-exif-card-header flex items-center gap-2 mb-1">
+					<i class="image-viewer-exif-card-icon fa-solid fa-circle-info text-xs text-third-text-color"></i>
+					<div class="image-viewer-exif-card-title text-xs font-semibold text-first-text-color"></div>
+				</div>
+				<div class="image-viewer-exif-card-items flex flex-col gap-1"></div>
+			</div>
+		</template>
+	</div>
+	<button class="image-viewer-exif-toggle flex items-center gap-2 hidden absolute left-1/2 bottom-6 -translate-x-1/2 rounded-full border border-border-color bg-background-color-transparent-80 px-4 py-2 text-first-text-color backdrop-blur-md transition hover:bg-background-color-transparent-40" type="button" aria-label="EXIF" aria-expanded="false">
+		<i class="fa-solid fa-circle-info text-xs"></i>
+		<span class="text-xs font-semibold uppercase tracking-wider">EXIF</span>
+	</button>
+	<button class="image-viewer-next" type="button" aria-label="Next">
+		<i class="fa-solid fa-chevron-right"></i>
+	</button>
+</div>
+
+
+	
+	<div class="search-pop-overlay">
+	<div class="popup search-popup">
+		<div class="search-header">
+			<span class="search-input-field-pre">
+				<i class="fa-solid fa-keyboard"></i>
+			</span>
+			<div class="search-input-container">
+				<input autocomplete="off" autocorrect="off" autocapitalize="off" placeholder="Search..." spellcheck="false" type="search" class="search-input">
+			</div>
+			<span class="popup-btn-close">
+				<i class="fa-solid fa-times"></i>
+			</span>
+		</div>
+		<div id="search-result">
+			<div id="no-result">
+				<i class="fa-solid fa-spinner fa-spin-pulse fa-5x fa-fw"></i>
+			</div>
+		</div>
+	</div>
+</div>
+	
+
+</main>
+
+
+
+<script src="/js/build/libs/Swup.min.js"></script>
+
+<script src="/js/build/libs/SwupSlideTheme.min.js"></script>
+
+<script src="/js/build/libs/SwupScriptsPlugin.min.js"></script>
+
+<script src="/js/build/libs/SwupProgressPlugin.min.js"></script>
+
+<script src="/js/build/libs/SwupScrollPlugin.min.js"></script>
+
+<script src="/js/build/libs/SwupPreloadPlugin.min.js"></script>
+
+<script>
+    window.swup = new Swup({
+        plugins: [
+            new SwupScriptsPlugin({
+                optin: true,
+            }),
+            new SwupProgressPlugin(),
+            new SwupScrollPlugin({
+                offset: 80,
+            }),
+            new SwupSlideTheme({
+                mainElement: ".main-content-body",
+            }),
+            new SwupPreloadPlugin(),
+        ],
+        containers: ["#swup"],
+    });
+
+    window.dispatchEvent(
+        new CustomEvent("redefine:swup:ready", {
+            detail: {
+                swup: window.swup,
+            },
+        }),
+    );
+</script>
+
+
+
+
+	
+<script src="/js/build/main.js" type="module"></script>
+
+
+
+    
+<script src="/js/build/libs/odometer.min.js"></script>
+
+    
+<link rel="stylesheet" href="/assets/odometer-theme-minimal.css">
+
+
+
+
+
+
+
+  
+<script src="/js/build/libs/Typed.min.js"></script>
+
+
+
+
+
+
+
+
+
+
+<script src="/js/build/libs/moment-with-locales.min.js" data-swup-reload-script=""></script>
+
+
+
+	
+</body>
+
+</html>
